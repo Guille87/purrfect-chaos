@@ -10,28 +10,37 @@ public class PlayerController : MonoBehaviour
     Vector2 moveInput;
     PlayerInput playerInput;
 
-    public float speed = 3f;
+    [Header("Movimiento")]
+    [SerializeField] float speed = 3f;
+    [SerializeField] float groundCheckDistance = 0.03f;
+    [SerializeField] LayerMask groundLayer;
+
+    [Header("Combate")]
+    [SerializeField] Vector2 attackBoxSize = new Vector2(0.4f, 0.6f);
+    [SerializeField] LayerMask pillarLayer;
+    [SerializeField] LayerMask breakableLayer;
+
+    [Header("Ajustes de Alineación")]
+    [SerializeField] private float maxHorizontalDistance = 0.5f;
+    [SerializeField] private float maxHeightDifference = 0.25f;
+    [SerializeField] private float alturaExtra = -0.05f;
+    [SerializeField] private float ajusteHaciaAbajo = 0.1f;
+
+    [Header("Audio")]
+    [SerializeField] AudioSource audioSource;
+    [SerializeField] AudioClip footstepsSound;
+    [SerializeField] AudioClip ropeSlideSound;
+    [SerializeField] AudioClip fallingSound;
+
     bool isAttacking = false;
     bool isClimbing = false;
     bool isDead = false;
     bool isTouchingRope = false;
     bool isGrounded = false;
-
-    public float groundCheckDistance = 0.03f;
-    public LayerMask groundLayer;
-    public Vector2 attackBoxSize = new Vector2(0.4f, 0.6f);
-    public LayerMask pillarLayer;
-    public LayerMask breakableLayer;
     public bool IsDead => isDead;
 
-    [Header("Audio")]
-    public AudioSource audioSource;
-    public AudioClip footstepsSound;
-    public AudioClip ropeSlideSound;
-    public AudioClip fallingSound;
-    
     private bool isPlayingFootsteps = false;
-    private bool isPlayingropeSlideSound = false;
+    private bool isPlayingRopeSlideSound = false;
     private bool isFalling = false;
     private float fallDuration = 0f;
     bool hasBeenHit = false;
@@ -332,22 +341,22 @@ public class PlayerController : MonoBehaviour
 
     private void StartRopeSlideSound()
     {
-        if (audioSource != null && footstepsSound != null && !audioSource.isPlaying && !isPlayingropeSlideSound)
+        if (audioSource != null && footstepsSound != null && !audioSource.isPlaying && !isPlayingRopeSlideSound)
         {
             audioSource.clip = ropeSlideSound;
             audioSource.loop = true;
             audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
             audioSource.Play();
-            isPlayingropeSlideSound = true;
+            isPlayingRopeSlideSound = true;
         }
     }
 
     private void StopRopeSlideSound()
     {
-        if (audioSource != null && audioSource.isPlaying && isPlayingropeSlideSound)
+        if (audioSource != null && audioSource.isPlaying && isPlayingRopeSlideSound)
         {
             audioSource.Stop();
-            isPlayingropeSlideSound = false;
+            isPlayingRopeSlideSound = false;
         }
     }
 
@@ -533,6 +542,53 @@ public class PlayerController : MonoBehaviour
             // Si el jugador tiene vidas, reiniciar el juego
             GameManager.Instance.ReiniciarJuego();
         }
+    }
+
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (collision.gameObject.CompareTag("Plataforma"))
+        {
+            foreach (ContactPoint2D contact in collision.contacts)
+            {
+                if (EsContactoLateral(contact.normal))
+                {
+                    float horizontalDistance = Mathf.Abs(contact.point.x - transform.position.x);
+                    if (horizontalDistance < maxHorizontalDistance)
+                    {
+                        AjustarHaciaArribaSiCorresponde(collision);
+                        AjustarHaciaAbajoSiCorresponde(contact);
+                    }
+                }
+            }
+        }
+    }
+
+    private void AjustarHaciaArribaSiCorresponde(Collision2D collision)
+    {
+        float heightDifference = Mathf.Abs(transform.position.y - collision.transform.position.y);
+        if (heightDifference < maxHeightDifference && rb.linearVelocity.y <= 0f)
+        {
+            float platformTopY = collision.transform.position.y + collision.collider.bounds.extents.y + alturaExtra;
+
+            transform.position = new Vector2(transform.position.x, platformTopY);
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, 0f);
+        }
+    }
+
+    private void AjustarHaciaAbajoSiCorresponde(ContactPoint2D contact)
+    {
+        float contactoY = contact.point.y;
+        float jugadorTopY = transform.position.y + GetComponent<Collider2D>().bounds.extents.y;
+
+        if (contactoY > jugadorTopY - 0.01f)
+        {
+            transform.position = new Vector2(transform.position.x, transform.position.y - ajusteHaciaAbajo);
+        }
+    }
+
+    private bool EsContactoLateral(Vector2 normal)
+    {
+        return Mathf.Abs(normal.x) > Mathf.Abs(normal.y);
     }
 
     void OnTriggerEnter2D(Collider2D collision)

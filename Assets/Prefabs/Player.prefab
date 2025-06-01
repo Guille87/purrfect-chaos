@@ -206,7 +206,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 1280
-  attackBoxSize: {x: 0.6, y: 0.6}
+  attackBoxSize: {x: 0.4, y: 0.6}
   pillarLayer:
     serializedVersion: 2
     m_Bits: 8192
