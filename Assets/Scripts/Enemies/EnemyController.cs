@@ -59,21 +59,12 @@ public class EnemyController : MonoBehaviour
             {
                 gameObject.layer = ignorePlatformLayer;
                 Debug.DrawLine(transform.position, transform.position + Vector3.down * 0.7f, Color.green);
-                
+
                 // Determinar la dirección horizontal hacia el jugador
                 moveDirection = Mathf.Sign(player.position.x - transform.position.x);
 
                 // Trepar la cuerda en dirección al jugador
                 Climb(verticalDistance);
-            }
-            else
-            {
-                // Si hay una plataforma debajo, cambiar el layer a defaultLayer y mover normalmente
-                if (Physics2D.Raycast(transform.position, Vector2.down, 0.7f, LayerMask.GetMask("Plataforma")))
-                {
-                    gameObject.layer = defaultLayer;
-                    NormalMovement();
-                }
             }
         }
         // Si hay cuerda alineada, estamos alineados con el jugador y hay un camino libre hacia él
@@ -93,6 +84,8 @@ public class EnemyController : MonoBehaviour
         {
             TryDownToRopeBelow();
         }
+
+        UpdateAnimation();
     }
 
     void TryFlipTowardsPlayer()
@@ -123,7 +116,6 @@ public class EnemyController : MonoBehaviour
         rb.linearVelocity = new Vector2(moveDirection * speed, rb.linearVelocity.y);
         gameObject.layer = defaultLayer;
 
-        UpdateAnimation();
         if (flipSprite)
             spriteRenderer.flipX = moveDirection < 0;
         
@@ -154,7 +146,6 @@ public class EnemyController : MonoBehaviour
             gameObject.layer = ignorePlatformLayer;
             rb.gravityScale = 0f;
             rb.linearVelocity = new Vector2(0f, -speed);
-            UpdateAnimation();
         }
     }
 
@@ -162,7 +153,7 @@ public class EnemyController : MonoBehaviour
     {
         rb.gravityScale = 0f;
         rb.linearVelocity = new Vector2(0f, verticalDistance > 0f ? speed : -speed);
-        ChangeAnimation("EnemigoPerro1Climb");
+        UpdateAnimation();
     }
 
     void RecalculateDirection()
@@ -222,7 +213,6 @@ public class EnemyController : MonoBehaviour
 
     void ChangeAnimation(string newAnimation)
     {
-        if (currentAnimation == newAnimation) return;
         animator.Play(newAnimation);
         currentAnimation = newAnimation;
     }
@@ -277,7 +267,7 @@ public class EnemyController : MonoBehaviour
                         float heightDifference = Mathf.Abs(transform.position.y - collision.transform.position.y);
 
                         // Si la diferencia de altura es pequeña, ajustamos la posición del enemigo
-                        if (heightDifference < 0.5f) // Margen de corrección para la altura
+                        if (heightDifference < 0.25f) // Margen de corrección para la altura
                         {
                             float platformHeight = collision.transform.position.y + collision.collider.bounds.extents.y;
                             transform.position = new Vector2(transform.position.x, platformHeight);
