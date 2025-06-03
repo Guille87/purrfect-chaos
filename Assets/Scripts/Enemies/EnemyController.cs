@@ -66,6 +66,15 @@ public class EnemyController : MonoBehaviour
                 // Trepar la cuerda en dirección al jugador
                 Climb(verticalDistance);
             }
+            else
+            {
+                // Si hay una plataforma debajo, cambiar el layer a defaultLayer y mover normalmente
+                if (Physics2D.Raycast(transform.position, Vector2.down, 0.7f, LayerMask.GetMask("Plataforma")))
+                {
+                    gameObject.layer = defaultLayer;
+                    NormalMovement();
+                }
+            }
         }
         // Si hay cuerda alineada, estamos alineados con el jugador y hay un camino libre hacia él
         else if (alignedRope != null && IsAlignedWithPlayer() && HasClearPathToPlayer())
