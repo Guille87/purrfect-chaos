@@ -1,39 +1,52 @@
+using System.Reflection;
 using NUnit.Framework;
 using UnityEngine;
 using TMPro;
 
 public class GameManagerTests
 {
-    /*private GameManager gameManager;
+    private GameObject go;
+    private GameManager gameManager;
 
     [SetUp]
     public void SetUp()
     {
         // Crea un GameObject vacío para el GameManager
-        GameObject go = new GameObject();
+        go = new GameObject();
         gameManager = go.AddComponent<GameManager>();
 
-        // Crea los objetos UI necesarios para el test
+        // Crea los objetos UI necesarios para el test y los asigna por reflexión (los campos son privados)
         GameObject vidasTextObject = new GameObject("TextVidas");
-        vidasTextObject.AddComponent<TextMeshProUGUI>();
-        gameManager.vidasText = vidasTextObject.GetComponent<TextMeshProUGUI>();
+        var vidasText = vidasTextObject.AddComponent<TextMeshProUGUI>();
+        SetPrivateField("vidasText", vidasText);
 
         GameObject puntosTextObject = new GameObject("TextPuntos");
-        puntosTextObject.AddComponent<TextMeshProUGUI>();
-        gameManager.puntosText = puntosTextObject.GetComponent<TextMeshProUGUI>();
+        var puntosText = puntosTextObject.AddComponent<TextMeshProUGUI>();
+        SetPrivateField("puntosText", puntosText);
 
         GameObject gameOverPanelObject = new GameObject("GameOverPanel");
         gameOverPanelObject.AddComponent<CanvasGroup>();
-        gameManager.gameOverPanel = gameOverPanelObject;
+        SetPrivateField("gameOverPanel", gameOverPanelObject);
 
         // Simula valores iniciales en GameManager
-        typeof(GameManager).GetField("vidas", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 3);
-        typeof(GameManager).GetField("puntos", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 4900);
-        typeof(GameManager).GetField("proximaVidaExtra", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 5000);
+        SetPrivateField("vidas", 3);
+        SetPrivateField("puntos", 4900);
+        SetPrivateField("proximaVidaExtra", 5000);
 
-        typeof(GameManager).GetField("vidasIniciales", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 3);
-        typeof(GameManager).GetField("puntuacionVidaExtra", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 5000);
-        typeof(GameManager).GetField("maxVidas", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Instance).SetValue(gameManager, 9);
+        gameManager.vidasIniciales = 3;
+        gameManager.puntuacionVidaExtra = 5000;
+        gameManager.maxVidas = 9;
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        Object.DestroyImmediate(go);
+    }
+
+    private void SetPrivateField(string name, object value)
+    {
+        typeof(GameManager).GetField(name, BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gameManager, value);
     }
 
     [Test]
@@ -43,5 +56,5 @@ public class GameManagerTests
 
         int vidas = (int)typeof(GameManager).GetProperty("Vidas").GetValue(gameManager);
         Assert.AreEqual(4, vidas); // Verifica que se haya ganado una vida extra
-    }*/
+    }
 }
