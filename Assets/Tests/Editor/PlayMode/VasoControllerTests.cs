@@ -1,6 +1,7 @@
 #if UNITY_EDITOR
 
 using System.Collections;
+using System.Reflection;
 using NUnit.Framework;
 using TMPro;
 using UnityEditor;
@@ -9,26 +10,24 @@ using UnityEngine.TestTools;
 
 public class VasoControllerTests
 {
-    /*[UnityTest]
+    [UnityTest]
     public IEnumerator Vaso1_SeRompeYDaPuntosCorrectos()
     {
         // Crear un GameObject vacío con GameManager y simular instancia
         var gmGO = new GameObject("GameManager");
         var gm = gmGO.AddComponent<GameManager>();
-        GameManager.Instance = gm;
 
-        // Crear un GameObject para representar el texto de vidas y puntos
+        // Crear un GameObject para representar el texto de vidas y puntos, y asignarlos por reflexión (campos privados)
         var vidasGO = new GameObject("TextVidas");
         var vidasText = vidasGO.AddComponent<TextMeshProUGUI>();
         var puntosGO = new GameObject("TextPuntos");
         var puntosText = puntosGO.AddComponent<TextMeshProUGUI>();
 
-        // Asignar estos objetos al GameManager
-        gm.vidasText = vidasText;
-        gm.puntosText = puntosText;
+        typeof(GameManager).GetField("vidasText", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gm, vidasText);
+        typeof(GameManager).GetField("puntosText", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gm, puntosText);
 
         // Acceder por reflexión para simular valores privados
-        var puntosField = typeof(GameManager).GetField("puntos", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var puntosField = typeof(GameManager).GetField("puntos", BindingFlags.NonPublic | BindingFlags.Instance);
         puntosField.SetValue(gm, 0);
 
         // Crear un Vaso1
@@ -54,7 +53,12 @@ public class VasoControllerTests
 
         int puntos = (int)puntosField.GetValue(gm);
         Assert.AreEqual(100, puntos);
-    }*/
+
+        Object.DestroyImmediate(vasoGO);
+        Object.DestroyImmediate(gmGO);
+        Object.DestroyImmediate(vidasGO);
+        Object.DestroyImmediate(puntosGO);
+    }
 }
 
 #endif
