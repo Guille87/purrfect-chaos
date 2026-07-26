@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 - Engine: Unity 6000.4.0f1 (Unity 6), URP (Universal Render Pipeline), 2D.
 - Input: new Unity Input System (`com.unity.inputsystem`), driven by `Assets/InputSystem_Actions.inputactions` with action maps including `Player` and `Menu`.
-- Scenes (in build order): `MenuPrincipal` → `Intro` → `Level1` → `Level2` → `Level3` → `GameCompleted`, all under `Assets/Scenes/`.
+- Scenes (in build order): `Intro` → `MenuPrincipal` → `Level1` → `Level2` → `Level3` → `Level4` → `Level5` → `GameCompleted`, all under `Assets/Scenes/`. `Intro` only plays the controls demo the first time (`PlayerPrefs` key `ControlesMostrados`); F12 (`Tools/HerramientasDesarrollador.cs`) resets that flag for re-testing it.
 
 ## Working in this repo
 
@@ -39,6 +39,25 @@ Because `GameManager`/`AudioManager`/`SceneTransition` are `DontDestroyOnLoad` s
 - **`Obstacles/ContenedorController.cs`** — the `"Container"` obstacle that blocks enemy rope descent (see `EnemyController.CanClimbRope`) and horizontal movement.
 - **`UI/`** — `UIController`, `MenuController`, `PauseMenuController`, `GameOverInput`, `GameCompletedInput`: menu/UI screens, generally driving `GameManager`/`SceneTransition` calls in response to button input.
 - **`Tools/HerramientasDesarrollador.cs`** — developer/debug utility tooling, not part of shipped gameplay logic.
+
+### Level design rules
+
+When building or editing a level scene (`Level1`-`Level5` and any new ones), a level is a `PlataformaManager`/`CuerdaManager`/`Vaso*`/`Pilar`/`Contenedor`/`EnemigoPerro*` prefab arrangement on a 1-unit grid, under camera bounds `Main Camera` (orthographic, position `(0,0,-10)`, `orthographicSize = 5`). These rules came directly from the project owner and must be followed for every level, not just the ones they apply to below:
+
+- **Floor row (Y=-4) must span the full width of the background brick `Tilemap`** (check the `Grid`/`Tilemap` object's `cellBounds` — currently X: -9..9) so the ground collider always matches the visible bricks, with no gaps.
+- **The floor must also cover the `ScreenWrapper` wrap points** (where the player teleports from one screen edge to the other — computed from camera bounds ± the object's half-width in `ScreenWrapper.cs`, roughly X: ±9.1 at this camera setup) so the player never falls into the void when wrapping. Verify with a raycast at those exact X positions before calling a level done.
+- **A rope's topmost segment must never coincide with a platform that has nothing further above it in that column** (i.e., the final/topmost platform in a rope chain). The rope must stop exactly one grid unit *below* that platform's height instead — it only reaches an intermediate platform's exact height when a further rope continues climbing from there.
+- **One object per grid tile, always** — never place two of {vaso, contenedor, pilar, enemy, rope segment, player start} at the same rounded (X, Y). Verify by rounding every object's position and checking for duplicates before finishing a level.
+- **Vasos and contenedores must never sit on a tile occupied by a rope segment.** Cross-check every vaso/contenedor position against every rope segment's position.
+- **Vasos must stay in the safe zone: X between -8 and 8, Y between -4 and 3** — never at the extreme map edge (X = -9 or 9, where wrapping happens) and never above the camera's visible area.
+- **Contenedores must never block the only path to something, nor trap the player or an enemy** — place them so there's always another way around (e.g. on a platform edge, not between an arrival point and the rest of the platform).
+- **Pilares are optional and breakable** (`PilarController`, detects what's within 0.5 units above it at `Start()`). Two valid configurations only:
+  - Nothing above the pillar — breaking it is harmless (just removes the pillar).
+  - A platform directly above the pillar (1 unit up), which is destroyed when the pillar breaks. If a `Contenedor` should also fall when this happens, it must sit at the *same height as that platform* (pillar Y, platform Y+1, contenedor also at Y+1) — never a contenedor floating directly above a bare pillar with no platform in between (the sprites won't line up, even though the fall logic would still technically fire). This matches the existing pillar+contenedor pair in `Level3`.
+- **Enemies**: 0 to 6 per level, freely mixing the two existing types (`EnemigoPerro1`, `EnemigoPerro2` prefabs under `Assets/Prefabs/Enemigos/`) — both use the same `EnemyController` script and just differ in sprite/animator.
+- **Vasos**: at least 1 (though a single vaso rarely makes for a satisfying level), no upper limit — as long as every one is on-screen and reachable.
+- **Pilares/contenedores**: 0 to as many as desired, as long as the level stays completable — every vaso must remain reachable and breakable regardless of whether any optional pillar has been broken.
+- When editing `escenasJugables` (a `List<string>` on the `GameManager` component, present in every playable scene plus `MenuPrincipal`) to register a new level, prefer editing the scene's YAML directly (find the `escenasJugables:` block and add a `- LevelN` line) rather than opening the scene in the Unity Editor purely to tweak that field — `PlataformaManager`/`CuerdaManager` regenerate their children via `OnValidate` on scene load, which turns an unrelated one-line field edit into a huge, noisy diff (thousands of lines of re-instantiated children with new file IDs) for every level scene you merely open. Also add the new scene to Build Settings (`manage_build` scenes action, or `ProjectSettings/EditorBuildSettings.asset`) right before `GameCompleted`.
 
 ### Key cross-cutting conventions
 
