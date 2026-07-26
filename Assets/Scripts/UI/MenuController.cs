@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -7,6 +8,8 @@ public class MenuController : MonoBehaviour
 {
     [Header("UI Elements")]
     public TextMeshProUGUI jugarText;
+    public TextMeshProUGUI editorText;
+    public TextMeshProUGUI misNivelesText;
     public TextMeshProUGUI opcionesText;
     public TextMeshProUGUI salirText;
     public TextMeshProUGUI selectorText;
@@ -14,6 +17,10 @@ public class MenuController : MonoBehaviour
     [Header("Paneles Opciones")]
     public CanvasGroup panelMenuPrincipal;
     public CanvasGroup panelOpciones;
+    public CanvasGroup panelMisNiveles;
+
+    [Header("Mis Niveles")]
+    public MenuMisNivelesController misNivelesController;
 
     [Header("Opciones UI")]
     public TextMeshProUGUI musicaText;
@@ -35,12 +42,10 @@ public class MenuController : MonoBehaviour
     private TextMeshProUGUI[] textosOpciones;
     private int opcionSeleccionada;
     private bool enOpciones = false;
+    private bool enMisNiveles = false;
     private int opcionOpcionesSeleccionada = 0;
 
-    private Vector2 posicionBaseSelector = new Vector2(50, -370);
-    private float separacionY = -120f;
-    private Vector2 posicionBaseSelectorOpciones = new Vector2(50, -370);
-    private float separacionYOpciones = -120f;
+    private const float EspacioSelector = 20f;
 
     private InputSystem_Actions controls;
 
@@ -70,13 +75,19 @@ public class MenuController : MonoBehaviour
         }
 
         // Añadir todos los textos de opciones al array
-        opcionesTexto = new TextMeshProUGUI[] { jugarText, opcionesText, salirText };
+        opcionesTexto = new TextMeshProUGUI[] { jugarText, editorText, misNivelesText, opcionesText, salirText };
         textosOpciones = new TextMeshProUGUI[] { musicaText, fxText, volverText };
 
         // Hacer que la primera opción esté seleccionada al inicio
         opcionSeleccionada = 0;
 
-        // Inicializar el texto de selección
+        // Se espera un frame para que el VerticalLayoutGroup calcule las posiciones antes de colocar el selector
+        StartCoroutine(InicializarSelectorTrasLayout());
+    }
+
+    private IEnumerator InicializarSelectorTrasLayout()
+    {
+        yield return null;
         UpdateSelectorText();
     }
 
@@ -88,6 +99,7 @@ public class MenuController : MonoBehaviour
         // Conectar las acciones de navegación y selección
         controls.Menu.Navigate.performed += OnNavigatePerformed;
         controls.Menu.Submit.performed += OnSubmitPerformed;
+        controls.Menu.Cancel.performed += OnCancelPerformed;
     }
 
     void OnDisable()
@@ -95,15 +107,26 @@ public class MenuController : MonoBehaviour
         // Desconectar las acciones cuando el script se desactiva
         controls.Menu.Navigate.performed -= OnNavigatePerformed;
         controls.Menu.Submit.performed -= OnSubmitPerformed;
+        controls.Menu.Cancel.performed -= OnCancelPerformed;
     }
 
     private void OnNavigatePerformed(InputAction.CallbackContext ctx) => NavegarMenu(ctx.ReadValue<Vector2>());
 
     private void OnSubmitPerformed(InputAction.CallbackContext ctx) => Seleccionar();
 
+    private void OnCancelPerformed(InputAction.CallbackContext ctx)
+    {
+        if (enMisNiveles) misNivelesController.Cancelar();
+        else if (enOpciones) VolverDelMenuOpciones();
+    }
+
     private void NavegarMenu(Vector2 direccion)
     {
-        if (!enOpciones)
+        if (enMisNiveles)
+        {
+            misNivelesController.Navegar(direccion);
+        }
+        else if (!enOpciones)
         {
             // Menú principal
             if (direccion.y > 0) CambiarSeleccion(-1);
@@ -124,6 +147,12 @@ public class MenuController : MonoBehaviour
 
     private void Seleccionar()
     {
+        if (enMisNiveles)
+        {
+            misNivelesController.Seleccionar();
+            return;
+        }
+
         if (enOpciones)
         {
             if (opcionOpcionesSeleccionada == 2) // Volver
@@ -132,12 +161,14 @@ public class MenuController : MonoBehaviour
             }
             return;
         }
-        
+
         switch (opcionSeleccionada)
         {
             case 0: Jugar(); break;
-            case 1: Opciones(); break;
-            case 2: Salir(); break;
+            case 1: AbrirEditor(); break;
+            case 2: AbrirMisNiveles(); break;
+            case 3: Opciones(); break;
+            case 4: Salir(); break;
         }
     }
 
@@ -182,8 +213,7 @@ public class MenuController : MonoBehaviour
         }
 
         // Mover el selector
-        Vector2 nuevaPosicion = posicionBaseSelectorOpciones + new Vector2(0, separacionYOpciones * opcionOpcionesSeleccionada);
-        selectorText.rectTransform.anchoredPosition = nuevaPosicion;
+        PosicionarSelector(textosOpciones[opcionOpcionesSeleccionada]);
     }
 
     private void AjustarSlider(float direccionX)
@@ -235,8 +265,12 @@ public class MenuController : MonoBehaviour
         }
 
         // Mover el selector según la opción actual
-        Vector2 nuevaPosicion = posicionBaseSelector + new Vector2(0, separacionY * opcionSeleccionada);
-        selectorText.rectTransform.anchoredPosition = nuevaPosicion;
+        PosicionarSelector(opcionesTexto[opcionSeleccionada]);
+    }
+
+    private void PosicionarSelector(TextMeshProUGUI objetivo)
+    {
+        SelectorUI.Posicionar(selectorText, objetivo, EspacioSelector);
     }
 
     private void Jugar()
@@ -259,6 +293,55 @@ public class MenuController : MonoBehaviour
             Debug.Log("Iniciando juego...");
             fader.TransitionToScene("Level1");
         }
+    }
+
+    private void AbrirEditor()
+    {
+        AudioManager.PlaySound(sfx_menu_select_in);
+
+        controls.Menu.Disable();
+
+        ContextoNivelPersonalizado.slotAEditar = -1; // Crear nivel nuevo
+
+        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        if (fader != null)
+        {
+            fader.TransitionToScene("Editor");
+        }
+    }
+
+    private void AbrirMisNiveles()
+    {
+        enMisNiveles = true;
+
+        AudioManager.PlaySound(sfx_menu_select_in);
+
+        panelMisNiveles.alpha = 1f;
+        panelMisNiveles.interactable = true;
+        panelMisNiveles.blocksRaycasts = true;
+
+        panelMenuPrincipal.alpha = 0f;
+        panelMenuPrincipal.interactable = false;
+        panelMenuPrincipal.blocksRaycasts = false;
+
+        misNivelesController.MostrarPanel();
+    }
+
+    public void VolverDelMenuMisNiveles()
+    {
+        AudioManager.PlaySound(sfx_menu_select_out);
+
+        enMisNiveles = false;
+
+        panelMenuPrincipal.alpha = 1f;
+        panelMenuPrincipal.interactable = true;
+        panelMenuPrincipal.blocksRaycasts = true;
+
+        panelMisNiveles.alpha = 0f;
+        panelMisNiveles.interactable = false;
+        panelMisNiveles.blocksRaycasts = false;
+
+        UpdateSelectorText();
     }
 
     private void Opciones()

@@ -218,6 +218,17 @@ public class GameManager : MonoBehaviour
 
     private void PasarAlSiguienteNivel()
     {
+        if (SceneManager.GetActiveScene().name == "NivelPersonalizado")
+        {
+            Debug.Log("Nivel personalizado completado, volviendo al menú principal.");
+            SceneTransition faderNivelPersonalizado = FindFirstObjectByType<SceneTransition>();
+            if (faderNivelPersonalizado != null)
+            {
+                faderNivelPersonalizado.TransitionToScene("MenuPrincipal");
+            }
+            return;
+        }
+
         int escenaActualIndex = SceneManager.GetActiveScene().buildIndex;
         int siguienteEscenaIndex = escenaActualIndex + 1;
 

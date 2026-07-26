@@ -20,7 +20,7 @@ public class PauseManager : MonoBehaviour
 
     private void OnEnable()
     {
-        if (!playerInput.enabled)
+        if (playerInput != null && !playerInput.enabled)
             playerInput.enabled = true;
     }
 
