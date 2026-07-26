@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
@@ -46,7 +47,7 @@ public class MenuController : MonoBehaviour
     void Awake()
     {
         // Inicializar los controles
-        controls = new InputSystem_Actions();
+        controls ??= new InputSystem_Actions();
 
         // Activar las acciones del menú
         controls.Menu.Enable();
@@ -81,17 +82,24 @@ public class MenuController : MonoBehaviour
 
     void OnEnable()
     {
+        // Nos aseguramos de que los controles existan aunque OnEnable se dispare antes que Awake
+        controls ??= new InputSystem_Actions();
+
         // Conectar las acciones de navegación y selección
-        controls.Menu.Navigate.performed += ctx => NavegarMenu(ctx.ReadValue<Vector2>());
-        controls.Menu.Submit.performed += ctx => Seleccionar();
+        controls.Menu.Navigate.performed += OnNavigatePerformed;
+        controls.Menu.Submit.performed += OnSubmitPerformed;
     }
 
     void OnDisable()
     {
         // Desconectar las acciones cuando el script se desactiva
-        controls.Menu.Navigate.performed -= ctx => NavegarMenu(ctx.ReadValue<Vector2>());
-        controls.Menu.Submit.performed -= ctx => Seleccionar();
+        controls.Menu.Navigate.performed -= OnNavigatePerformed;
+        controls.Menu.Submit.performed -= OnSubmitPerformed;
     }
+
+    private void OnNavigatePerformed(InputAction.CallbackContext ctx) => NavegarMenu(ctx.ReadValue<Vector2>());
+
+    private void OnSubmitPerformed(InputAction.CallbackContext ctx) => Seleccionar();
 
     private void NavegarMenu(Vector2 direccion)
     {
