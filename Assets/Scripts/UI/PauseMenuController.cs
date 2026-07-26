@@ -36,6 +36,12 @@ public class PauseMenuController : MonoBehaviour
         controls = new InputSystem_Actions();
     }
 
+    void OnDestroy()
+    {
+        controls.Menu.Disable();
+        controls.Dispose();
+    }
+
     void Start()
     {
         float savedMusicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);

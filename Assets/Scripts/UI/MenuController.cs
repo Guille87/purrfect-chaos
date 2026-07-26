@@ -110,6 +110,12 @@ public class MenuController : MonoBehaviour
         controls.Menu.Cancel.performed -= OnCancelPerformed;
     }
 
+    void OnDestroy()
+    {
+        controls.Menu.Disable();
+        controls.Dispose();
+    }
+
     private void OnNavigatePerformed(InputAction.CallbackContext ctx) => NavegarMenu(ctx.ReadValue<Vector2>());
 
     private void OnSubmitPerformed(InputAction.CallbackContext ctx) => Seleccionar();
