@@ -33,6 +33,8 @@ public class SceneTransition : MonoBehaviour
     
     void Start()
     {
+        if (instance != this) return; // Evita que la instancia duplicada (a punto de ser destruida) haga trabajo de más
+
         // Al iniciar la escena, hacer un fade-in
         if (fadePanel != null)
             StartCoroutine(FadeIn());

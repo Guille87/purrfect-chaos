@@ -33,7 +33,11 @@ public class CuerdaManager : MonoBehaviour
 
     void Start()
     {
-        GenerarCuerdasRuntime(); // Generar cuerdas en tiempo de ejecución
+        // Si ya hay cuerdas en la escena (generadas en el editor), no crear nuevas
+        if (transform.childCount == 0)
+        {
+            GenerarCuerdasRuntime();
+        }
     }
 
     void GenerarCuerdasEditor()

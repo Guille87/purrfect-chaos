@@ -84,14 +84,17 @@ public class GameManager : MonoBehaviour
 
             pauseManager = FindFirstObjectByType<PauseManager>();
 
-            if (stagesLoop != null && !enTransicion)
+            if (!enTransicion)
             {
-                float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
-                AudioManager.PlayMusic(stagesLoop, volume);
-            }
-            else
-            {
-                Debug.LogWarning("El clip de música 'stagesLoop' no está asignado en el GameManager.");
+                if (stagesLoop != null)
+                {
+                    float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+                    AudioManager.PlayMusic(stagesLoop, volume);
+                }
+                else
+                {
+                    Debug.LogWarning("El clip de música 'stagesLoop' no está asignado en el GameManager.");
+                }
             }
 
             OcultarGameOverPanel();
@@ -107,6 +110,8 @@ public class GameManager : MonoBehaviour
     
     void Start()
     {
+        if (Instance != this) return; // Evita que la instancia duplicada (a punto de ser destruida) haga trabajo de más
+
         // Cargar las vidas y puntos guardados o establecer valores iniciales
         vidas = PlayerPrefs.GetInt("Vidas", vidasIniciales);
         puntos = PlayerPrefs.GetInt("Puntos", 0);
@@ -202,7 +207,8 @@ public class GameManager : MonoBehaviour
         }
 
         Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(Victory.length); // Esperar a que termine la música
+        if (Victory != null)
+            yield return new WaitForSecondsRealtime(Victory.length); // Esperar a que termine la música
         Time.timeScale = 1f;
 
         PasarAlSiguienteNivel();

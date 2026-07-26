@@ -17,7 +17,7 @@ public class GameCompletedInput : MonoBehaviour
 
     private bool AnyKeyOrButtonPressed()
     {
-        if (Keyboard.current.anyKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
             return true;
 
         if (Gamepad.current != null)

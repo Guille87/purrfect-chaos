@@ -25,8 +25,8 @@ public class VasoController : MonoBehaviour
 
         if (animator == null)
             Debug.LogError("Falta el Animator en " + name);
-        
-        animator.enabled = false; // Desactivamos el animator al inicio
+        else
+            animator.enabled = false; // Desactivamos el animator al inicio
     }
 
     public void Golpear()
