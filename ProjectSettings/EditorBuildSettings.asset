@@ -29,5 +29,11 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/GameCompleted.unity
     guid: 463ea0506e3e4a148bb0ea217f06d08d
+  - enabled: 1
+    path: Assets/Scenes/Editor.unity
+    guid: 35e36ba44bac79e458f934e3aaa9985d
+  - enabled: 1
+    path: Assets/Scenes/NivelPersonalizado.unity
+    guid: c44fd70423a550a4e826c0d298154ae6
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
