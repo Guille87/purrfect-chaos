@@ -37,6 +37,12 @@ public class EditorPauseMenuController : MonoBehaviour
         controls = new InputSystem_Actions();
     }
 
+    private void OnDestroy()
+    {
+        controls.Menu.Disable();
+        controls.Dispose();
+    }
+
     private void Navegar(Vector2 direccion)
     {
         if (!enGuardar)
