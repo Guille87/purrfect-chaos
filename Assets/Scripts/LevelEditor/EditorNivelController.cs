@@ -235,6 +235,11 @@ public class EditorNivelController : MonoBehaviour
                     case TipoObjetoNivel.EnemigoPerro1:
                     case TipoObjetoNivel.EnemigoPerro2:
                         totalEnemigos++;
+                        // En el Editor el enemigo es solo un marcador visual: no hay Player
+                        // en la escena, así que se desactiva su IA para evitar que busque
+                        // el tag "Player" y registre un error en consola.
+                        EnemyController enemyController = instancia.GetComponent<EnemyController>();
+                        if (enemyController != null) enemyController.enabled = false;
                         break;
                 }
             }
