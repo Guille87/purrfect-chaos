@@ -30,7 +30,16 @@ public class EnemyController : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
         spriteRenderer = GetComponent<SpriteRenderer>();
-        player = GameObject.FindGameObjectWithTag("Player").transform;
+
+        GameObject playerGO = GameObject.FindGameObjectWithTag("Player");
+        if (playerGO == null)
+        {
+            Debug.LogError("EnemyController no encontró ningún GameObject con tag 'Player' en la escena.");
+        }
+        else
+        {
+            player = playerGO.transform;
+        }
 
         defaultLayer = gameObject.layer;
         ignorePlatformLayer = LayerMask.NameToLayer("EnemyIgnorePlatform");

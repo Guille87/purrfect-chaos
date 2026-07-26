@@ -10,6 +10,12 @@ public class ScreenWrapper : MonoBehaviour
     void Start()
     {
         Camera cam = Camera.main;
+        if (cam == null)
+        {
+            Debug.LogError("ScreenWrapper no encontró ninguna cámara con tag 'MainCamera' en la escena.");
+            enabled = false;
+            return;
+        }
 
         // Limites de la cámara en coordenadas del mundo
         Vector2 screenBottomLeft = cam.ViewportToWorldPoint(new Vector3(0, 0, cam.nearClipPlane));

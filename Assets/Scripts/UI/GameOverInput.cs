@@ -30,7 +30,7 @@ public class GameOverInput : MonoBehaviour
     private bool AnyKeyOrButtonPressed()
     {
         // Detecta cualquier tecla de teclado
-        if (Keyboard.current.anyKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
             return true;
 
         // Detecta cualquier botón de gamepad

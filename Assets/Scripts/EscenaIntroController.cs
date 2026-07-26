@@ -27,7 +27,13 @@ public class EscenaIntroController : MonoBehaviour
         sceneTransition = FindFirstObjectByType<SceneTransition>();
 
         // Obtener los componentes CanvasGroup de los Canvas
-        canvasTextosGroup = GameObject.Find("CanvasTextos").GetComponent<CanvasGroup>();
+        GameObject canvasTextosGO = GameObject.Find("CanvasTextos");
+        if (canvasTextosGO == null)
+        {
+            Debug.LogError("EscenaIntroController no encontró el GameObject 'CanvasTextos' en la escena.");
+            return;
+        }
+        canvasTextosGroup = canvasTextosGO.GetComponent<CanvasGroup>();
 
         // Asegurarnos de que todo el CanvasTextos esté oculto inicialmente
         canvasTextosGroup.alpha = 0f;
@@ -173,7 +179,7 @@ public class EscenaIntroController : MonoBehaviour
     private bool AnyKeyOrButtonPressed()
     {
         // Detecta cualquier tecla de teclado
-        if (Keyboard.current.anyKey.wasPressedThisFrame)
+        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
             return true;
 
         // Detecta cualquier botón de gamepad
