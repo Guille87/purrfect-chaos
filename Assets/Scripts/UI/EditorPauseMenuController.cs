@@ -264,7 +264,7 @@ public class EditorPauseMenuController : MonoBehaviour
 
         controls.Menu.Disable();
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null) fader.TransitionToScene("MenuPrincipal");
     }
 }

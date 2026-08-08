@@ -293,7 +293,7 @@ public class MenuController : MonoBehaviour
         }
 
         // Transición a la escena de juego
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null)
         {
             Debug.Log("Iniciando juego...");
@@ -309,7 +309,7 @@ public class MenuController : MonoBehaviour
 
         ContextoNivelPersonalizado.slotAEditar = -1; // Crear nivel nuevo
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null)
         {
             fader.TransitionToScene("Editor");

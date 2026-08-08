@@ -82,7 +82,7 @@ public class GameManager : MonoBehaviour
             vasosEnNivel.Clear();
             vasosEnNivel.AddRange(FindObjectsByType<VasoController>(FindObjectsSortMode.None));
 
-            pauseManager = FindFirstObjectByType<PauseManager>();
+            pauseManager = FindAnyObjectByType<PauseManager>();
 
             if (!enTransicion)
             {
@@ -221,7 +221,7 @@ public class GameManager : MonoBehaviour
         if (SceneManager.GetActiveScene().name == "NivelPersonalizado")
         {
             Debug.Log("Nivel personalizado completado, volviendo al menú principal.");
-            SceneTransition faderNivelPersonalizado = FindFirstObjectByType<SceneTransition>();
+            SceneTransition faderNivelPersonalizado = FindAnyObjectByType<SceneTransition>();
             if (faderNivelPersonalizado != null)
             {
                 faderNivelPersonalizado.TransitionToScene("MenuPrincipal");
@@ -236,7 +236,7 @@ public class GameManager : MonoBehaviour
         {
             string siguienteEscenaName = System.IO.Path.GetFileNameWithoutExtension(SceneUtility.GetScenePathByBuildIndex(siguienteEscenaIndex));
             Debug.Log("Cargando siguiente escena: " + siguienteEscenaName);
-            SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+            SceneTransition fader = FindAnyObjectByType<SceneTransition>();
             if (fader != null)
             {
                 fader.TransitionToScene(siguienteEscenaName);
@@ -245,7 +245,7 @@ public class GameManager : MonoBehaviour
         else
         {
             Debug.Log("¡Has completado todos los niveles!");
-            SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+            SceneTransition fader = FindAnyObjectByType<SceneTransition>();
             if (fader != null)
             {
                 fader.TransitionToScene("GameCompleted");

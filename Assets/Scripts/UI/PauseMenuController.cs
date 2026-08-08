@@ -247,7 +247,7 @@ public class PauseMenuController : MonoBehaviour
         controls.Menu.Disable();
         Debug.Log("Controles del menú desactivados");
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null) fader.TransitionToScene("MenuPrincipal");
     }
 }

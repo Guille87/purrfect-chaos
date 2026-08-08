@@ -24,7 +24,7 @@ public class EscenaIntroController : MonoBehaviour
     void Start()
     {
         // Obtener el componente SceneTransition
-        sceneTransition = FindFirstObjectByType<SceneTransition>();
+        sceneTransition = FindAnyObjectByType<SceneTransition>();
 
         // Obtener los componentes CanvasGroup de los Canvas
         GameObject canvasTextosGO = GameObject.Find("CanvasTextos");

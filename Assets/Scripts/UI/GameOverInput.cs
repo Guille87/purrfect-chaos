@@ -10,7 +10,7 @@ public class GameOverInput : MonoBehaviour
 
     void Awake()
     {
-        uiController = FindFirstObjectByType<UIController>();
+        uiController = FindAnyObjectByType<UIController>();
         gameOverCanvasGroup = GetComponent<CanvasGroup>();
     }
 
