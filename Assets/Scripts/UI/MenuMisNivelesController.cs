@@ -219,7 +219,7 @@ public class MenuMisNivelesController : MonoBehaviour
             GameManager.Instance.IniciarNuevaPartida();
         }
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null) fader.TransitionToScene("NivelPersonalizado");
     }
 
@@ -227,7 +227,7 @@ public class MenuMisNivelesController : MonoBehaviour
     {
         ContextoNivelPersonalizado.slotAEditar = slotSeleccionado;
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null) fader.TransitionToScene("Editor");
     }
 

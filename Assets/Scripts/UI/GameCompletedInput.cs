@@ -34,7 +34,7 @@ public class GameCompletedInput : MonoBehaviour
 
     private void VolverAlMenu()
     {
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null)
         {
             fader.TransitionToScene("MenuPrincipal");

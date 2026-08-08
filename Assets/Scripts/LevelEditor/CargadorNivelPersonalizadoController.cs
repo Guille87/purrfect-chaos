@@ -58,7 +58,7 @@ public class CargadorNivelPersonalizadoController : MonoBehaviour
 
         if (jugadorInstanciado != null)
         {
-            PauseManager pauseManager = FindFirstObjectByType<PauseManager>();
+            PauseManager pauseManager = FindAnyObjectByType<PauseManager>();
             if (pauseManager != null)
             {
                 pauseManager.playerInput = jugadorInstanciado.GetComponent<PlayerInput>();

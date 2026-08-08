@@ -9,7 +9,7 @@ public class UIController : MonoBehaviour
         PlayerPrefs.SetInt("Puntos", 0);
         PlayerPrefs.Save();
 
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null)
         {
             fader.TransitionToScene("Level1");
@@ -18,7 +18,7 @@ public class UIController : MonoBehaviour
 
     public void VolverAlMenu()
     {
-        SceneTransition fader = FindFirstObjectByType<SceneTransition>();
+        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null)
         {
             fader.TransitionToScene("MenuPrincipal");
