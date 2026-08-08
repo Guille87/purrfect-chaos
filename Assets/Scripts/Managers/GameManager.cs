@@ -80,7 +80,7 @@ public class GameManager : MonoBehaviour
             uiController = GameObject.Find("MenuManager")?.GetComponent<UIController>();
 
             vasosEnNivel.Clear();
-            vasosEnNivel.AddRange(FindObjectsByType<VasoController>(FindObjectsSortMode.None));
+            vasosEnNivel.AddRange(FindObjectsByType<VasoController>());
 
             pauseManager = FindAnyObjectByType<PauseManager>();
 
@@ -185,7 +185,7 @@ public class GameManager : MonoBehaviour
         if (!vasosEnNivel.Contains(vaso))
         {
             vasosEnNivel.Clear();
-            vasosEnNivel.AddRange(FindObjectsByType<VasoController>(FindObjectsSortMode.None));
+            vasosEnNivel.AddRange(FindObjectsByType<VasoController>());
         }
         
         vasosEnNivel.Remove(vaso);
