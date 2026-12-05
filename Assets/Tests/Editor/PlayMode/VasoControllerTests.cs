@@ -16,6 +16,8 @@ public class VasoControllerTests
         // Crear un GameObject vacío con GameManager y simular instancia
         var gmGO = new GameObject("GameManager");
         var gm = gmGO.AddComponent<GameManager>();
+        // En EditMode Unity no ejecuta Awake(), así que asignamos la instancia a mano
+        GameManager.Instance = gm;
 
         // Crear un GameObject para representar el texto de vidas y puntos, y asignarlos por reflexión (campos privados)
         var vidasGO = new GameObject("TextVidas");
@@ -47,6 +49,9 @@ public class VasoControllerTests
         var vaso = vasoGO.AddComponent<VasoController>();
         vaso.tipoVaso = VasoController.TipoVaso.Vaso1;
 
+        // En EditMode Destroy() no está permitido: Romper() lo intenta y Unity lo registra como error esperado
+        LogAssert.Expect(LogType.Error, new System.Text.RegularExpressions.Regex("Destroy may not be called from edit mode"));
+
         vaso.Golpear(); // Debería romperse y dar puntos
 
         yield return null;
@@ -55,6 +60,7 @@ public class VasoControllerTests
         Assert.AreEqual(100, puntos);
 
         Object.DestroyImmediate(vasoGO);
+        GameManager.Instance = null;
         Object.DestroyImmediate(gmGO);
         Object.DestroyImmediate(vidasGO);
         Object.DestroyImmediate(puntosGO);

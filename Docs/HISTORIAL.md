@@ -16,3 +16,7 @@ Hasta esta fecha el repositorio solo tenía `CLAUDE.md`, `Docs/GDD_PurrfectChaos
 Se sustituyó por la descripción actual de los tests (2 tests activos y cómo lanzarlos). Texto original, literal:
 
 > - Tests live in `Assets/Tests/Editor/PlayMode/` (an EditMode/PlayMode NUnit assembly, `PlayModeTests.asmdef`). Currently the only test file (`GameManagerTests.cs`) is entirely commented out — there is no active automated test suite to run.
+
+## 2026-12-05 — Primera ejecución de los tests automáticos
+
+Se ejecutaron por primera vez los 2 tests en modo batch (EditMode). `GameManagerTests` pasaba; `VasoControllerTests.Vaso1_SeRompeYDaPuntosCorrectos` fallaba con `NullReferenceException` en `VasoController.Romper` porque en EditMode Unity no ejecuta `Awake()` y `GameManager.Instance` quedaba a `null`. El test se arregló asignando `GameManager.Instance` a mano y esperando con `LogAssert.Expect` el error "Destroy may not be called from edit mode" que provoca `Romper()`. Resultado final: 2/2 pasan. Esto cierra la tarea de *Pruebas* "Ejecutar los 2 tests automáticos" de `TODO.md`.
