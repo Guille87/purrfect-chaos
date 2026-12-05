@@ -1,3 +1,5 @@
+> **Nota (2026-12-05):** este es el documento de diseño original del juego, una "foto" de cuando se empezó; algunas partes están desactualizadas (motor, plataforma, guardado, editor de niveles y número de niveles). El estado actual está en el [README](../README.md), las ideas a futuro están en el [ROADMAP](../ROADMAP.md) y lo que falta por actualizar de este documento está en el [TODO](../TODO.md).
+
 # Índice
 - [Visión General del juego](#visión-general-del-juego)
   - [Título del Juego](#título-del-juego)
