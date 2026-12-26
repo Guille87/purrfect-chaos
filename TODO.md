@@ -12,6 +12,10 @@ Nada en curso ahora mismo.
 
 - [ ] En `Assets/Scenes/Editor.unity`, el objeto `TextMensaje` guarda el texto literal `""` (dos comillas) en vez de un texto vacío; se comprobó el 2026-12-05 y `TextVolverGuardar` está bien (`Volver`). Dejarlo en blanco con un espacio `" "`, como ya se hizo en `MenuPrincipal`. Hecho cuando el `m_text` de `TextMensaje` en el YAML de la escena deje de ser `'""'` y el mensaje de guardado se siga viendo bien al guardar un nivel.
 
+### Integración continua
+
+- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.4.0f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con los 2 tests en verde.
+
 ### Documentación
 
 - [ ] Actualizar `Docs/GDD_PurrfectChaos.md`, que sigue describiendo el proyecto como estaba al empezar:
