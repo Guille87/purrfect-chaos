@@ -4,14 +4,14 @@ Archivo congelado de decisiones, notas de auditoría y antiguos puntos de TODO q
 
 ## 2026-12-05 — Organización de la documentación
 
-Hasta esta fecha el repositorio solo tenía `CLAUDE.md`, `Docs/GDD_PurrfectChaos.md` y los READMEs de `Docs/Assets_de_arte` y `Docs/Assets_de_audio`. No existían `README.md`, `TODO.md`, `ROADMAP.md`, `CHANGELOG.md` ni este archivo, y tampoco había etiquetas (tags) de git para las versiones.
+Hasta esta fecha el repositorio solo tenía una guía técnica, `Docs/GDD_PurrfectChaos.md` y los READMEs de `Docs/Assets_de_arte` y `Docs/Assets_de_audio`. No existían `README.md`, `TODO.md`, `ROADMAP.md`, `CHANGELOG.md` ni este archivo, y tampoco había etiquetas (tags) de git para las versiones.
 
 ### Versiones reconstruidas a partir de git
 
 - **0.1** → todo hasta el commit `a502936` (2025-05-04, primer build commiteado). La fecha de publicación real de la 0.1 está **por confirmar**.
 - **0.1.1** → `a502936..4e253ed` (2026-08-08, publicada en itch.io).
 
-### Texto movido desde `CLAUDE.md`
+### Texto retirado de la guía técnica
 
 Se sustituyó por la descripción actual de los tests (2 tests activos y cómo lanzarlos). Texto original, literal:
 

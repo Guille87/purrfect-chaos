@@ -34,7 +34,7 @@ En el editor de niveles, las teclas de movimiento mueven el cursor por la cuadr�
 2. Clona el repositorio y ábrelo desde Unity Hub (la primera apertura tarda mientras se importan los assets).
 3. Abre `Assets/Scenes/Intro.unity` y pulsa Play.
 
-Cómo compilar para WebGL y Windows, cómo lanzar los tests y la arquitectura están en [CLAUDE.md](CLAUDE.md).
+Cómo compilar para WebGL y Windows, cómo lanzar los tests y la arquitectura están en la [guía técnica](Docs/GUIA_TECNICA.md).
 
 ## Tecnologías
 
@@ -60,7 +60,8 @@ Cómo compilar para WebGL y Windows, cómo lanzar los tests y la arquitectura es
 
 | Documento | Para qué sirve |
 |---|---|
-| [CLAUDE.md](CLAUDE.md) | Guía técnica: comandos, arquitectura, convenciones y cómo se organiza la documentación |
+| [Docs/GUIA_TECNICA.md](Docs/GUIA_TECNICA.md) | Comandos, arquitectura, convenciones y cómo se organiza la documentación |
+| [Docs/REGLAS_NIVELES.md](Docs/REGLAS_NIVELES.md) | Reglas para diseñar niveles |
 | [TODO.md](TODO.md) | Lo que está abierto: en curso, por hacer y por probar |
 | [ROADMAP.md](ROADMAP.md) | Ideas a medio y largo plazo, e ideas descartadas |
 | [CHANGELOG.md](CHANGELOG.md) | Lo hecho y publicado, versión a versión |
