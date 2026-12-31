@@ -86,6 +86,9 @@ public class MenuMisNivelesController : MonoBehaviour
         if (direccion.y == 0) return;
         int paso = direccion.y > 0 ? -1 : 1;
 
+        // El aviso de slot vacío solo vale para la opción en la que se pulsó
+        if (textoMensaje != null) textoMensaje.text = "";
+
         switch (estado)
         {
             case Estado.ListaSlots:

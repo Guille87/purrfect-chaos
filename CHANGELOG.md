@@ -12,6 +12,7 @@ Las versiones 0.1 y 0.1.1 se reconstruyeron a partir del historial de git (no ex
 
 ### Fixed
 
+- El aviso de slot vacío de *Mis Niveles* ya no se queda en pantalla al cambiar de opción.
 - En los menús de pausa, cada pulsación ya no se repite varias veces tras abrir la pausa más de una vez.
 - Una partida nueva vuelve a dar la primera vida extra con la puntuación inicial, sin arrastrar la de la partida anterior.
 - Los dos tipos de perro tienen ahora velocidades más parecidas: el rápido va un poco más lento y el lento un poco más rápido.
