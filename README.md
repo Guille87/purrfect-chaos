@@ -50,7 +50,7 @@ Cómo compilar para WebGL y Windows, cómo lanzar los tests y la arquitectura es
 | Carpeta | Contenido |
 |---|---|
 | `Assets/Scenes/` | Escenas: `Intro`, `MenuPrincipal`, `Level1`–`Level5`, `GameCompleted`, `Editor` y `NivelPersonalizado` |
-| `Assets/Scripts/` | Código C#, por áreas (`Player`, `Enemies`, `Breakables`, `Platforms`, `Managers`, `UI`, `LevelEditor`, …) |
+| `Assets/Scripts/` | Código C#, por áreas (`Player`, `Enemies`, `Breakables`, `Platforms`, `Managers`, `UI`, `LevelEditor`, `Intro`, `Movement`, …) |
 | `Assets/Prefabs/`, `Assets/Sprites/`, `Assets/Animations/`, `Assets/Audio/` | Prefabs, sprites, animaciones y sonidos |
 | `Assets/Tests/` | Tests automáticos (Unity Test Framework) |
 | `Docs/` | Documentación del proyecto (ver abajo) |

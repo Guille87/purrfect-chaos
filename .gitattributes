@@ -1,0 +1,11 @@
+# Finales de línea: se guardan y se extraen en LF, como los escribe Unity
+* text=auto eol=lf
+
+# Binarios
+*.png binary
+*.jpg binary
+*.ase binary
+*.ogg binary
+*.wav binary
+*.mkv binary
+*.ttf binary

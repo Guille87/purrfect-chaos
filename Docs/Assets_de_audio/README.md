@@ -1,6 +1,6 @@
 # Assets de Audio – Purrfect Chaos
 
-Los siguientes recursos de audio se han utilizado en el proyecto.
+Los siguientes recursos de audio se han utilizado en el proyecto. Los archivos están en [`Assets/Audio/`](../../Assets/Audio/) (`Music/` y `SFX/`).
 
 ## Música de fondo
 
