@@ -8,6 +8,7 @@ Las versiones 0.1 y 0.1.1 se reconstruyeron a partir del historial de git (no ex
 
 ### Changed
 
+- El juego pasa a usar Unity 6000.7.1f1.
 - Los dos tipos de perro tienen ahora velocidades más parecidas: el rápido va un poco más lento y el lento un poco más rápido.
 
 ## [0.1.1] - 2026-08-08
