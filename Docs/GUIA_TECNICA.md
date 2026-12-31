@@ -29,6 +29,12 @@ Unity.exe -batchmode -nographics -projectPath <ruta> -runTests -testPlatform Edi
 - Los tests acceden por reflexión a `vidasText`, `puntosText` y `gameOverPanel` de `GameManager`: si se renombran, hay que actualizarlos.
 - Los tests no deben pisar datos del usuario: usan `PreferenciasGuardadas` para restaurar la partida y `PersistenciaNivelesManager.CarpetaAlternativa` para guardar niveles en una carpeta temporal.
 
+### Integración continua
+
+`.github/workflows/tests.yml` ejecuta los tests EditMode en cada PR contra `main` con [GameCI](https://game.ci). Necesita tres secretos del repositorio (*Settings > Secrets and variables > Actions*): `UNITY_LICENSE` (contenido de `C:\ProgramData\Unity\Unity_lic.ulf`), `UNITY_EMAIL` y `UNITY_PASSWORD`. Los PR desde forks no la ejecutan.
+
+Las acciones y la CLI de GameCI están fijadas a una versión: actualízalas a propósito, no con etiquetas móviles.
+
 ### Compilar para itch.io
 
 No hay script de compilación: se hace desde *File > Build Profiles* y se sube a mano a <https://osirisftw.itch.io/purrfect-chaos>.
