@@ -3,6 +3,9 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Controla a Neko: movimiento, cuerdas, ataque, muerte y sus sonidos.
+/// </summary>
 public class PlayerController : MonoBehaviour
 {
     Animator animator;
@@ -11,25 +14,39 @@ public class PlayerController : MonoBehaviour
     PlayerInput playerInput;
 
     [Header("Movimiento")]
+    [Tooltip("Velocidad al andar y trepar.")]
     [SerializeField] float speed = 3f;
+    [Tooltip("Longitud de los raycasts de suelo.")]
     [SerializeField] float groundCheckDistance = 0.03f;
+    [Tooltip("Capas que cuentan como suelo.")]
     [SerializeField] LayerMask groundLayer;
 
     [Header("Combate")]
+    [Tooltip("Tamaño de la zona que golpea.")]
     [SerializeField] Vector2 attackBoxSize = new Vector2(0.4f, 0.6f);
+    [Tooltip("Capas de los pilares.")]
     [SerializeField] LayerMask pillarLayer;
+    [Tooltip("Capas de los vasos.")]
     [SerializeField] LayerMask breakableLayer;
 
     [Header("Ajustes de Alineación")]
+    [Tooltip("Distancia máxima al borde para corregir la altura.")]
     [SerializeField] private float maxHorizontalDistance = 0.5f;
+    [Tooltip("Diferencia de altura máxima para subirse a una plataforma.")]
     [SerializeField] private float maxHeightDifference = 0.25f;
+    [Tooltip("Ajuste vertical al colocarse sobre la plataforma.")]
     [SerializeField] private float alturaExtra = -0.05f;
+    [Tooltip("Cuánto baja tras chocar por arriba.")]
     [SerializeField] private float ajusteHaciaAbajo = 0.1f;
 
     [Header("Audio")]
+    [Tooltip("Fuente de los sonidos de movimiento.")]
     [SerializeField] AudioSource audioSource;
+    [Tooltip("Bucle de pasos.")]
     [SerializeField] AudioClip footstepsSound;
+    [Tooltip("Bucle de la cuerda.")]
     [SerializeField] AudioClip ropeSlideSound;
+    [Tooltip("Sonido de caída.")]
     [SerializeField] AudioClip fallingSound;
 
     bool isAttacking = false;
@@ -37,6 +54,9 @@ public class PlayerController : MonoBehaviour
     bool isDead = false;
     bool isTouchingRope = false;
     bool isGrounded = false;
+    /// <summary>
+    /// Indica si Neko ha muerto.
+    /// </summary>
     public bool IsDead => isDead;
 
     private bool isPlayingFootsteps = false;
@@ -58,6 +78,9 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(WaitForIntro());
     }
 
+    /// <summary>
+    /// Mantiene el juego detenido tres segundos antes de dar el control.
+    /// </summary>
     private IEnumerator WaitForIntro()
     {
         Time.timeScale = 0f;
@@ -82,6 +105,9 @@ public class PlayerController : MonoBehaviour
         playerInput.actions["Pause"].performed -= OnPause;
     }
 
+    /// <summary>
+    /// Actualiza el estado de suelo y cuerda y mueve al jugador.
+    /// </summary>
     void FixedUpdate()
     {
         if (isDead || isAttacking) return;
@@ -104,6 +130,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Se agarra a la cuerda y anula la gravedad.
+    /// </summary>
     void StartClimbing()
     {
         isClimbing = true;
@@ -113,6 +142,9 @@ public class PlayerController : MonoBehaviour
         animator.SetBool("isClimbing", true);
     }
 
+    /// <summary>
+    /// Aplica el movimiento según esté en la cuerda, en el suelo o en el aire.
+    /// </summary>
     void Move()
     {
         // Movimiento en la cuerda
@@ -276,6 +308,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Centra al jugador en la cuerda más cercana.
+    /// </summary>
     void AlignToNearestRope()
     {
         float gridSize = 1f; // Tamaño de la cuadrícula
@@ -318,6 +353,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Inicia el sonido de pasos.
+    /// </summary>
     private void StartFootsteps()
     {
         if (audioSource != null && footstepsSound != null && !audioSource.isPlaying && !isPlayingFootsteps)
@@ -330,6 +368,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene el sonido de pasos.
+    /// </summary>
     private void StopFootsteps()
     {
         if (audioSource != null && audioSource.isPlaying && isPlayingFootsteps)
@@ -339,6 +380,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Inicia el sonido de la cuerda.
+    /// </summary>
     private void StartRopeSlideSound()
     {
         if (audioSource != null && footstepsSound != null && !audioSource.isPlaying && !isPlayingRopeSlideSound)
@@ -351,6 +395,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene el sonido de la cuerda.
+    /// </summary>
     private void StopRopeSlideSound()
     {
         if (audioSource != null && audioSource.isPlaying && isPlayingRopeSlideSound)
@@ -360,6 +407,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Inicia el sonido de caída.
+    /// </summary>
     private void StartFallingSound()
     {
         if (audioSource != null && fallingSound != null && !audioSource.isPlaying && !isFalling)
@@ -373,6 +423,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene el sonido de caída.
+    /// </summary>
     private void StopFallingSound()
     {
         if (audioSource != null && audioSource.isPlaying && isFalling)
@@ -382,6 +435,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Ajusta la posición horizontal a la cuadrícula.
+    /// </summary>
     void ApplyGridSnap()
     {
         float gridSize = 1f; // Tamaño de la cuadrícula
@@ -394,6 +450,9 @@ public class PlayerController : MonoBehaviour
         );
     }
 
+    /// <summary>
+    /// Indica si hay suelo bajo alguno de los dos bordes del collider.
+    /// </summary>
     bool IsGrounded()
     {
         Collider2D col = GetComponent<Collider2D>(); // Obtener el Collider del jugador
@@ -412,6 +471,10 @@ public class PlayerController : MonoBehaviour
         return leftHit.collider != null || rightHit.collider != null; // Es true si al menos uno detecta suelo
     }
 
+    /// <summary>
+    /// Lee la dirección y la limita a un solo eje.
+    /// </summary>
+    /// <param name="context">Datos de la acción Move.</param>
     void OnMove(InputAction.CallbackContext context)
     {
         moveInput = context.ReadValue<Vector2>();
@@ -437,6 +500,10 @@ public class PlayerController : MonoBehaviour
         moveInput = lockedDirection;
     }
 
+    /// <summary>
+    /// Inicia un ataque si está vivo, en el suelo y libre.
+    /// </summary>
+    /// <param name="context">Datos de la acción Attack.</param>
     void OnAttack(InputAction.CallbackContext context)
     {
         if (!isDead && !isAttacking && !isClimbing && isGrounded)
@@ -449,6 +516,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Evento de animación: golpea el pilar o vaso más cercano.
+    /// </summary>
     public void PerformAttack()
     {
         // Golpea los pilares
@@ -480,11 +550,17 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Evento de animación: termina el ataque.
+    /// </summary>
     public void EndAttack()
     {
         isAttacking = false;
     }
 
+    /// <summary>
+    /// Desactiva el control, resta una vida e inicia la secuencia de muerte.
+    /// </summary>
     public void OnDeath()
     {
         StopFootsteps(); // Detener el sonido de los pasos al morir
@@ -509,6 +585,10 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(DeathSequence());
     }
 
+    /// <summary>
+    /// Pausa la partida.
+    /// </summary>
+    /// <param name="context">Datos de la acción Pause.</param>
     void OnPause(InputAction.CallbackContext context)
     {
         if (context.performed && !isDead)
@@ -520,6 +600,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Anima la muerte y después reinicia el nivel o muestra Game Over.
+    /// </summary>
     private IEnumerator DeathSequence()
     {
         // Hacer que el jugador salte un poco hacia arriba
@@ -544,6 +627,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Corrige la altura al chocar de lado con una plataforma.
+    /// </summary>
+    /// <param name="collision">Colisión.</param>
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Plataforma"))
@@ -563,6 +650,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Sube al jugador encima de la plataforma si casi llega.
+    /// </summary>
+    /// <param name="collision">Colisión con la plataforma.</param>
     private void AjustarHaciaArribaSiCorresponde(Collision2D collision)
     {
         float heightDifference = Mathf.Abs(transform.position.y - collision.transform.position.y);
@@ -575,6 +666,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Baja al jugador si ha chocado por encima de la cabeza.
+    /// </summary>
+    /// <param name="contact">Punto de contacto.</param>
     private void AjustarHaciaAbajoSiCorresponde(ContactPoint2D contact)
     {
         float contactoY = contact.point.y;
@@ -586,11 +681,19 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Indica si el contacto es más horizontal que vertical.
+    /// </summary>
+    /// <param name="normal">Normal del contacto.</param>
     private bool EsContactoLateral(Vector2 normal)
     {
         return Mathf.Abs(normal.x) > Mathf.Abs(normal.y);
     }
 
+    /// <summary>
+    /// Detecta enemigos y cuerdas.
+    /// </summary>
+    /// <param name="collision">Collider tocado.</param>
     void OnTriggerEnter2D(Collider2D collision)
     {
         if (!hasBeenHit && collision.CompareTag("Enemy"))
@@ -609,6 +712,9 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Anota que ha dejado de tocar la cuerda.
+    /// </summary>
     void OnTriggerExit2D(Collider2D collision)
     {
         if (collision.CompareTag("Rope"))

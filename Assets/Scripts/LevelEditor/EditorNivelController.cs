@@ -4,8 +4,14 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Cursor del editor de niveles: se mueve por la cuadrícula y cambia el objeto de cada casilla.
+/// </summary>
 public class EditorNivelController : MonoBehaviour
 {
+    /// <summary>
+    /// Objeto presente en una casilla del editor.
+    /// </summary>
     private class ObjetoColocado
     {
         public TipoObjetoNivel tipo;
@@ -14,33 +20,52 @@ public class EditorNivelController : MonoBehaviour
     }
 
     [Header("Límites de la cuadrícula")]
+    [Tooltip("Columna izquierda, donde el jugador salta al otro lado.")]
     [SerializeField] private int minX = -9;
+    [Tooltip("Columna derecha, donde el jugador salta al otro lado.")]
     [SerializeField] private int maxX = 9;
+    [Tooltip("Fila del suelo.")]
     [SerializeField] private int minY = -4;
+    [Tooltip("Fila más alta.")]
     [SerializeField] private int maxY = 3;
 
 
     [Header("Prefabs de la ruleta")]
+    [Tooltip("Marcador del punto de inicio.")]
     [SerializeField] private GameObject playerStartVisualPrefab;
+    [Tooltip("Vaso de un golpe.")]
     [SerializeField] private GameObject vaso1Prefab;
+    [Tooltip("Vaso de dos golpes.")]
     [SerializeField] private GameObject vaso2Prefab;
+    [Tooltip("Vaso de tres golpes.")]
     [SerializeField] private GameObject vaso3Prefab;
+    [Tooltip("Pilar.")]
     [SerializeField] private GameObject pilarPrefab;
+    [Tooltip("Contenedor.")]
     [SerializeField] private GameObject contenedorPrefab;
+    [Tooltip("Primer tipo de perro.")]
     [SerializeField] private GameObject enemigoPerro1Prefab;
+    [Tooltip("Segundo tipo de perro.")]
     [SerializeField] private GameObject enemigoPerro2Prefab;
+    [Tooltip("Plataforma, colocada o de apoyo.")]
     [SerializeField] private GameObject plataformaPrefab;
+    [Tooltip("Tramo inferior de una cuerda.")]
     [SerializeField] private GameObject cuerdaPrefab; // CuerdaPlataforma: segmento base/inferior
+    [Tooltip("Tramo que va encima de otra cuerda.")]
     [SerializeField] private GameObject cuerdaContinuacionPrefab; // CuerdaContinuacion: segmentos por encima de otra cuerda
 
     [Header("Reglas")]
+    [Tooltip("Máximo de perros por nivel.")]
     [SerializeField] private int maxEnemigos = 6;
 
     [Header("Referencias")]
+    [Tooltip("Gestor de la pausa del editor.")]
     [SerializeField] private EditorPauseManager editorPauseManager;
 
     [Header("UI de contadores")]
+    [Tooltip("Contador de vasos colocados.")]
     [SerializeField] private TextMeshProUGUI textoContadorVasos;
+    [Tooltip("Contador de perros colocados.")]
     [SerializeField] private TextMeshProUGUI textoContadorEnemigos;
 
     private static readonly TipoObjetoNivel[] ordenFilaSuelo =
@@ -104,6 +129,10 @@ public class EditorNivelController : MonoBehaviour
         playerInput.actions["Pause"].performed -= OnPause;
     }
 
+    /// <summary>
+    /// Mueve el cursor una casilla por pulsación, en un solo eje.
+    /// </summary>
+    /// <param name="context">Datos de la acción Move.</param>
     private void OnMove(InputAction.CallbackContext context)
     {
         Vector2 valor = context.ReadValue<Vector2>();
@@ -139,6 +168,10 @@ public class EditorNivelController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Desplaza el cursor sin salir de la cuadrícula.
+    /// </summary>
+    /// <param name="direccion">Paso en casillas.</param>
     private void MoverCursor(Vector2Int direccion)
     {
         Vector2Int nueva = posicionCursor + direccion;
@@ -149,13 +182,24 @@ public class EditorNivelController : MonoBehaviour
         transform.position = new Vector3(posicionCursor.x, posicionCursor.y, 0f);
     }
 
+    /// <summary>
+    /// Devuelve el orden de objetos de una fila; la del suelo no admite plataformas sueltas.
+    /// </summary>
+    /// <param name="y">Fila.</param>
     private TipoObjetoNivel[] OrdenParaFila(int y) => y == minY ? ordenFilaSuelo : ordenFilaNormal;
 
+    /// <summary>
+    /// Devuelve lo que hay en una casilla.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
     private TipoObjetoNivel ObtenerTipoEnCasilla(Vector2Int pos)
     {
         return objetosColocados.TryGetValue(pos, out ObjetoColocado obj) ? obj.tipo : TipoObjetoNivel.Vacio;
     }
 
+    /// <summary>
+    /// Cambia la casilla del cursor al siguiente objeto válido.
+    /// </summary>
     private void CiclarCasillaActual()
     {
         TipoObjetoNivel[] orden = OrdenParaFila(posicionCursor.y);
@@ -177,6 +221,11 @@ public class EditorNivelController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Comprueba las reglas: columnas de salto, un solo inicio y máximo de enemigos.
+    /// </summary>
+    /// <param name="candidato">Tipo que se quiere colocar.</param>
+    /// <param name="tipoActualEnCasilla">Tipo que hay ahora.</param>
     private bool EsCandidatoValido(TipoObjetoNivel candidato, TipoObjetoNivel tipoActualEnCasilla)
     {
         // En las columnas de wrap del ScreenWrapper (X -9/9) solo se permite Vacio o Plataforma
@@ -200,6 +249,11 @@ public class EditorNivelController : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Sustituye el contenido de una casilla y actualiza plataforma, cuerda y contadores.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
+    /// <param name="tipo">Nuevo contenido.</param>
     private void ColocarObjeto(Vector2Int pos, TipoObjetoNivel tipo)
     {
         if (objetosColocados.TryGetValue(pos, out ObjetoColocado existente))
@@ -253,6 +307,11 @@ public class EditorNivelController : MonoBehaviour
         ActualizarContadoresUI();
     }
 
+    /// <summary>
+    /// Destruye el objeto de una casilla y ajusta los contadores.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
+    /// <param name="objeto">Objeto que se quita.</param>
     private void QuitarObjeto(Vector2Int pos, ObjetoColocado objeto)
     {
         if (objeto.instancia != null)
@@ -279,6 +338,11 @@ public class EditorNivelController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Añade o quita la plataforma de apoyo de una casilla.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
+    /// <param name="tipo">Contenido de la casilla.</param>
     private void ActualizarPlataformaAutomatica(Vector2Int pos, TipoObjetoNivel tipo)
     {
         bool necesitaPlataforma = pos.y != minY && ReglasNivel.RequierePlataformaAutomatica(tipo);
@@ -296,12 +360,20 @@ public class EditorNivelController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Elige el tramo de cuerda según haya o no cuerda debajo.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
     private GameObject PrefabDeCuerdaParaCasilla(Vector2Int pos)
     {
         bool hayCuerdaDebajo = ObtenerTipoEnCasilla(pos + Vector2Int.down) == TipoObjetoNivel.Cuerda;
         return hayCuerdaDebajo ? cuerdaContinuacionPrefab : cuerdaPrefab;
     }
 
+    /// <summary>
+    /// Cambia el prefab de una cuerda si ha cambiado lo que tiene debajo.
+    /// </summary>
+    /// <param name="pos">Casilla.</param>
     private void ActualizarCuerdaEnCasilla(Vector2Int pos)
     {
         if (!objetosColocados.TryGetValue(pos, out ObjetoColocado obj) || obj.tipo != TipoObjetoNivel.Cuerda) return;
@@ -314,6 +386,10 @@ public class EditorNivelController : MonoBehaviour
         obj.prefabUsado = prefabCorrecto;
     }
 
+    /// <summary>
+    /// Devuelve el prefab de un tipo de objeto, o null si no tiene.
+    /// </summary>
+    /// <param name="tipo">Tipo de objeto.</param>
     private GameObject ObtenerPrefab(TipoObjetoNivel tipo)
     {
         switch (tipo)
@@ -332,6 +408,9 @@ public class EditorNivelController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Refresca los contadores de vasos y enemigos.
+    /// </summary>
     private void ActualizarContadoresUI()
     {
         if (textoContadorVasos != null)
@@ -341,8 +420,15 @@ public class EditorNivelController : MonoBehaviour
             textoContadorEnemigos.text = $"Enemigos: {totalEnemigos}/{maxEnemigos}";
     }
 
+    /// <summary>
+    /// Indica si el nivel tiene al menos un vaso y el punto de inicio.
+    /// </summary>
     public bool PuedeGuardarNivel() => totalVasos >= 1 && posicionPlayer.HasValue;
 
+    /// <summary>
+    /// Convierte lo colocado al formato de guardado.
+    /// </summary>
+    /// <param name="nombre">Nombre del nivel.</param>
     public DatosNivel ExportarADatosNivel(string nombre)
     {
         DatosNivel datos = new DatosNivel
@@ -358,6 +444,10 @@ public class EditorNivelController : MonoBehaviour
         return datos;
     }
 
+    /// <summary>
+    /// Coloca en el editor los objetos de un nivel guardado.
+    /// </summary>
+    /// <param name="datos">Nivel cargado; si es null no hace nada.</param>
     public void CargarDesdeDatosNivel(DatosNivel datos)
     {
         if (datos == null) return;

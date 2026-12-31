@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Sensor bajo el contenedor: atrapa al jugador o al perro que toque mientras cae.
+/// </summary>
 public class DetectorInferior : MonoBehaviour
 {
     private ContenedorController contenedor;

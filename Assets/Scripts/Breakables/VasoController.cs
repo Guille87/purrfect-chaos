@@ -1,18 +1,29 @@
 using UnityEngine;
 
+/// <summary>
+/// Vaso rompible. El tipo decide cuántos golpes aguanta y cuántos puntos da.
+/// </summary>
 public class VasoController : MonoBehaviour
 {
+    /// <summary>
+    /// Vaso1: un golpe y 100 puntos; Vaso2: dos y 200; Vaso3: tres y 300.
+    /// </summary>
     public enum TipoVaso { Vaso1, Vaso2, Vaso3 }
+    [Tooltip("Golpes que aguanta y puntos que da.")]
     public TipoVaso tipoVaso;
 
     private SpriteRenderer sr;
     private Animator animator;
     private int golpes = 0;
 
+    [Tooltip("Sprite tras el primer golpe (Vaso2 y Vaso3).")]
     public Sprite grieta1;
+    [Tooltip("Sprite tras el segundo golpe (solo Vaso3).")]
     public Sprite grieta2;
 
+    [Tooltip("Sonido de un golpe que no rompe el vaso.")]
     public AudioClip sfxGolpe;
+    [Tooltip("Sonido al romperse.")]
     public AudioClip sfxRomper;
 
     private void Awake()
@@ -29,6 +40,9 @@ public class VasoController : MonoBehaviour
             animator.enabled = false; // Desactivamos el animator al inicio
     }
 
+    /// <summary>
+    /// Aplica un golpe: agrieta el vaso o lo rompe.
+    /// </summary>
     public void Golpear()
     {
         golpes++;
@@ -77,6 +91,10 @@ public class VasoController : MonoBehaviour
             AudioManager.PlaySound(sfxGolpe);
     }
 
+    /// <summary>
+    /// Rompe el vaso, suma los puntos y avisa a GameManager.
+    /// </summary>
+    /// <param name="puntos">Puntos que se suman.</param>
     private void Romper(int puntos)
     {
         if (sfxRomper != null)

@@ -1,8 +1,12 @@
 using UnityEngine;
 
+/// <summary>
+/// Pilar rompible. Al empezar detecta la plataforma o el contenedor que tiene encima para afectarlos cuando se rompa.
+/// </summary>
 [ExecuteInEditMode] // Permite que el script se ejecute en el modo de edición en Unity
 public class PilarController : MonoBehaviour
 {
+    [Tooltip("Sonido al romper el pilar.")]
     public AudioClip sfxRomperPilar;
     
     private Animator animator;
@@ -10,6 +14,9 @@ public class PilarController : MonoBehaviour
     private GameObject contenedorEncima;
     private bool roto = false;
 
+    /// <summary>
+    /// Busca con un raycast hacia arriba la plataforma y el contenedor que sostiene el pilar.
+    /// </summary>
     private void Start()
     {
         animator = GetComponent<Animator>();
@@ -92,6 +99,9 @@ public class PilarController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Avisa en la consola si hay otro pilar justo encima.
+    /// </summary>
     private void VerificarPilarEncima()
     {
         // Verificar si hay otro pilar en la misma posición (arriba del actual)
@@ -116,6 +126,9 @@ public class PilarController : MonoBehaviour
         Gizmos.DrawWireSphere(transform.position + Vector3.up * 1.0f, 0.2f);
     }
 
+    /// <summary>
+    /// Lanza la animación de rotura. Solo tiene efecto la primera vez.
+    /// </summary>
     public void Romper()
     {
         if (roto) return;
@@ -129,6 +142,9 @@ public class PilarController : MonoBehaviour
         animator.SetTrigger("Romper"); // Pilar_Rotura
     }
 
+    /// <summary>
+    /// Evento de animación: hace caer el contenedor, destruye la plataforma y elimina el pilar.
+    /// </summary>
     public void DestruirPilar()
     {
         if (contenedorEncima != null)

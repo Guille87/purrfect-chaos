@@ -3,15 +3,27 @@ using UnityEditor;
 #endif
 using UnityEngine;
 
+/// <summary>
+/// Genera una plataforma horizontal a partir de una base y sus extensiones.
+/// </summary>
 public class PlataformaManager : MonoBehaviour
 {
+    [Tooltip("Pieza central.")]
     public GameObject plataformaBasePrefab;
+    [Tooltip("Pieza de los lados.")]
     public GameObject plataformaExtensionPrefab;
+    [Tooltip("Piezas a la izquierda de la base.")]
     public int extensionesIzquierda = 2;  // Cantidad de plataformas a la izquierda
+    [Tooltip("Piezas a la derecha de la base.")]
     public int extensionesDerecha = 2;    // Cantidad de plataformas a la derecha
+    [Tooltip("Separación entre piezas.")]
     public float distanciaPlataformas = 1f;
+    [Tooltip("Sin uso en el código actual.")]
     public float deteccionCuerdaOffset = 0.7f; // Distancia vertical para detectar cuerdas debajo
 
+    /// <summary>
+    /// Regenera las piezas en el Editor al cambiar un valor.
+    /// </summary>
     private void OnValidate()
     {
         if (!Application.isPlaying)
@@ -27,6 +39,9 @@ public class PlataformaManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Genera las piezas solo si la escena no las trae ya.
+    /// </summary>
     void Start()
     {
         // Si ya hay plataformas en la escena, no crear nuevas
@@ -37,6 +52,9 @@ public class PlataformaManager : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    /// <summary>
+    /// Borra y vuelve a crear las piezas en el Editor.
+    /// </summary>
     void GenerarPlataformasEditor()
     {
         if (Application.isPlaying) return; // Evita cambios en runtime
@@ -62,6 +80,9 @@ public class PlataformaManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Crea la base y las extensiones.
+    /// </summary>
     void CrearPlataformasEditor()
     {
         CrearYConfigurarPlataforma(Vector3.zero, "PlataformaBase");
@@ -80,6 +101,9 @@ public class PlataformaManager : MonoBehaviour
     }
 #endif
 
+    /// <summary>
+    /// Crea las piezas durante la partida.
+    /// </summary>
     void GenerarPlataformasRuntime()
     {
         foreach (Transform child in transform)
@@ -102,6 +126,11 @@ public class PlataformaManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Instancia una pieza como hija.
+    /// </summary>
+    /// <param name="posicion">Posición local.</param>
+    /// <param name="nombre">Nombre; "PlataformaBase" usa el prefab base.</param>
     void CrearYConfigurarPlataforma(Vector3 posicion, string nombre)
     {
         GameObject prefab = nombre == "PlataformaBase" ? plataformaBasePrefab : plataformaExtensionPrefab;

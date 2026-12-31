@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Traslada el objeto al borde contrario cuando sale de la pantalla por un lado.
+/// </summary>
 public class ScreenWrapper : MonoBehaviour
 {
     private float screenLeft;
@@ -7,6 +10,9 @@ public class ScreenWrapper : MonoBehaviour
 
     private float objectWidth;
 
+    /// <summary>
+    /// Calcula los límites a partir de la cámara principal y el ancho del sprite.
+    /// </summary>
     void Start()
     {
         Camera cam = Camera.main;

@@ -67,6 +67,7 @@ Los objetos de escena que necesiten los managers deben seguir esos nombres y bus
 ## Convenciones
 
 - Código, nombres, comentarios y mensajes en español.
+- Las clases y los métodos con lógica propia llevan comentarios XML (`/// <summary>`); los campos visibles en el Inspector, `[Tooltip]`.
 - La física depende de capas (`Player`, `PlayerClimbing`, `Dead`, `Rope`, `Plataforma`, `Container`, `EnemyIgnorePlatform`) y etiquetas (`Player`, `Enemy`, `Plataforma`, `Rope`).
 - Usa `FindAnyObjectByType<T>()` y `FindObjectsByType<T>()` sin modo de ordenación.
 - Las instancias de `InputSystem_Actions` creadas a mano se liberan en `OnDestroy()` (`Disable()` y `Dispose()`).

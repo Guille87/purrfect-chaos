@@ -4,10 +4,14 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## En proceso / siguiente
 
-- [ ] Documentar el código de `Assets/Scripts/` con comentarios XML y `[Tooltip]` en los campos del Inspector. Hecho cuando cada clase y método relevante tenga su `<summary>`.
 - [ ] Separar vidas y puntuación de `GameManager` y unificar la lógica de los menús, con tests (también para el guardado y las reglas de niveles). Hecho cuando los tests pasan y el juego se comporta igual.
 
 ## Por hacer
+
+### Código
+
+- [ ] En `PlayerController.StartRopeSlideSound` se comprueba `footstepsSound` en vez de `ropeSlideSound`. Hecho cuando se compruebe el clip que se reproduce.
+- [ ] `PlataformaManager.deteccionCuerdaOffset` no se usa: quitar el campo. Hecho cuando compile y las plataformas se generen igual.
 
 ### Editor de niveles
 
@@ -30,6 +34,6 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## Pruebas
 
-- [ ] Tras mover scripts a nuevas carpetas: jugar la introducción (`Intro`, pulsando F12 antes para que se repita), cambiar de nivel, pasar de un borde al otro de la pantalla, perder todas las vidas y volver al menú. Hecho cuando todo funciona igual.
+- [ ] Comentarios y `[Tooltip]`: abrir un nivel y el editor, y revisar que las ayudas del Inspector son correctas y que todo funciona igual.
 - [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.

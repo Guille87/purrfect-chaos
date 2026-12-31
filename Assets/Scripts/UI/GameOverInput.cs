@@ -2,6 +2,9 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 
+/// <summary>
+/// Con el panel de Game Over visible, vuelve al menú al pulsar cualquier tecla o botón.
+/// </summary>
 public class GameOverInput : MonoBehaviour
 {
     private UIController uiController;
@@ -27,6 +30,9 @@ public class GameOverInput : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Indica si se ha pulsado una tecla o un botón del mando en este fotograma.
+    /// </summary>
     private bool AnyKeyOrButtonPressed()
     {
         // Detecta cualquier tecla de teclado
@@ -49,6 +55,9 @@ public class GameOverInput : MonoBehaviour
         return false;
     }
 
+    /// <summary>
+    /// Reanuda el tiempo y carga el menú principal.
+    /// </summary>
     private void VolverAlMenu()
     {
         if (uiController != null)

@@ -2,21 +2,38 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Construye el nivel propio elegido con los prefabs del juego.
+/// </summary>
 public class CargadorNivelPersonalizadoController : MonoBehaviour
 {
     [Header("Prefabs")]
+    [Tooltip("Jugador.")]
     [SerializeField] private GameObject playerPrefab;
+    [Tooltip("Vaso de un golpe.")]
     [SerializeField] private GameObject vaso1Prefab;
+    [Tooltip("Vaso de dos golpes.")]
     [SerializeField] private GameObject vaso2Prefab;
+    [Tooltip("Vaso de tres golpes.")]
     [SerializeField] private GameObject vaso3Prefab;
+    [Tooltip("Pilar.")]
     [SerializeField] private GameObject pilarPrefab;
+    [Tooltip("Contenedor.")]
     [SerializeField] private GameObject contenedorPrefab;
+    [Tooltip("Primer tipo de perro.")]
     [SerializeField] private GameObject enemigoPerro1Prefab;
+    [Tooltip("Segundo tipo de perro.")]
     [SerializeField] private GameObject enemigoPerro2Prefab;
+    [Tooltip("Plataforma, colocada o de apoyo.")]
     [SerializeField] private GameObject plataformaPrefab;
+    [Tooltip("Tramo inferior de una cuerda.")]
     [SerializeField] private GameObject cuerdaPrefab; // CuerdaPlataforma: segmento base/inferior
+    [Tooltip("Tramo que va encima de otra cuerda.")]
     [SerializeField] private GameObject cuerdaContinuacionPrefab; // CuerdaContinuacion: segmentos por encima de otra cuerda
 
+    /// <summary>
+    /// Carga el hueco seleccionado e instancia sus objetos antes de que GameManager busque los vasos.
+    /// </summary>
     private void Awake()
     {
         DatosNivel datos = PersistenciaNivelesManager.CargarNivel(ContextoNivelPersonalizado.slotAJugar);
@@ -66,6 +83,10 @@ public class CargadorNivelPersonalizadoController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Devuelve el prefab de un tipo de objeto, o null si no tiene.
+    /// </summary>
+    /// <param name="tipo">Tipo guardado.</param>
     private GameObject ObtenerPrefab(TipoObjetoNivel tipo)
     {
         switch (tipo)

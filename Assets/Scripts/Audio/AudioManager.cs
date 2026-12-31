@@ -1,5 +1,8 @@
 using UnityEngine;
 
+/// <summary>
+/// Reproduce la música, los efectos y los sonidos de interfaz. Persiste entre escenas y se usa mediante sus métodos estáticos.
+/// </summary>
 public class AudioManager : MonoBehaviour
 {
     private static AudioManager instance;
@@ -34,6 +37,11 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reproduce un efecto de sonido.
+    /// </summary>
+    /// <param name="clip">Sonido a reproducir.</param>
+    /// <param name="volume">Escala sobre el volumen de efectos.</param>
     public static void PlaySound(AudioClip clip, float volume = 1f)
     {
         if (instance != null && clip != null)
@@ -42,6 +50,11 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reproduce un sonido de interfaz, audible aunque el juego esté en pausa.
+    /// </summary>
+    /// <param name="clip">Sonido a reproducir.</param>
+    /// <param name="volume">Escala sobre el volumen de efectos.</param>
     public static void PlayUISound(AudioClip clip, float volume = 1f)
     {
         if (instance != null && clip != null)
@@ -50,6 +63,12 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Sustituye la música actual por otra.
+    /// </summary>
+    /// <param name="clip">Pista a reproducir.</param>
+    /// <param name="volume">Volumen de la música, de 0 a 1.</param>
+    /// <param name="loop">Si la pista se repite.</param>
     public static void PlayMusic(AudioClip clip, float volume = 0.5f, bool loop = true)
     {
         Debug.Log($"Reproduciendo música: {clip.name} a volumen: {volume}");
@@ -66,6 +85,10 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Cambia el volumen de efectos e interfaz. No lo guarda.
+    /// </summary>
+    /// <param name="volume">Volumen de 0 a 1.</param>
     public static void SetSFXVolume(float volume)
     {
         if (instance != null)
@@ -75,12 +98,19 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Cambia el volumen de la música. No lo guarda.
+    /// </summary>
+    /// <param name="volume">Volumen de 0 a 1.</param>
     public static void SetMusicVolume(float volume)
     {
         if (instance != null)
             instance.musicSource.volume = volume;
     }
 
+    /// <summary>
+    /// Pausa la música si está sonando.
+    /// </summary>
     public static void PauseMusic()
     {
         if (instance != null && instance.musicSource.isPlaying)
@@ -89,6 +119,9 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reanuda la música pausada.
+    /// </summary>
     public static void ResumeMusic()
     {
         if (instance != null && instance.musicSource.clip != null && !instance.musicSource.isPlaying)
@@ -97,6 +130,12 @@ public class AudioManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reproduce un efecto con un tono distinto, usando una fuente temporal.
+    /// </summary>
+    /// <param name="clip">Sonido a reproducir.</param>
+    /// <param name="volume">Volumen de 0 a 1.</param>
+    /// <param name="pitch">Tono; 1 es el original.</param>
     public static void PlaySoundWithPitch(AudioClip clip, float volume = 1f, float pitch = 1f)
     {
         if (instance != null && clip != null)

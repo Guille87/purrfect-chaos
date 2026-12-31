@@ -24,3 +24,7 @@ Se ejecutaron por primera vez los 2 tests en modo batch (EditMode). `GameManager
 ## 2026-12-31 — Reescritura del historial
 
 Se reescribió el historial de git y cambiaron los hashes a partir del 2026-07-26. El commit de la 0.1.1 citado arriba como `4e253ed` es ahora `f25168a`; `a502936` (0.1) no cambia.
+
+## 2026-12-31 — Reorganización de scripts comprobada
+
+Se comprobó en el juego que, tras mover los scripts sueltos a `Managers`, `Intro` y `Movement`, funcionan la introducción, el cambio de nivel, el paso de un borde al otro y la vuelta al menú al perder las vidas. Esto cierra la tarea de *Pruebas* correspondiente de `TODO.md`.
