@@ -1,0 +1,87 @@
+# Guía técnica
+
+Cómo trabajar con el proyecto: comandos, arquitectura y convenciones. Las reglas para diseñar niveles están en [REGLAS_NIVELES.md](REGLAS_NIVELES.md).
+
+## Proyecto
+
+- Unity 6000.7.1f1, 2D con Universal Render Pipeline.
+- Entrada: solo el nuevo Input System (*Active Input Handling* = *Input System Package (New)*), con `Assets/InputSystem_Actions.inputactions` y los mapas `Player` y `Menu`.
+- Escenas en orden de compilación: `Intro`, `MenuPrincipal`, `Level1`–`Level5`, `GameCompleted`, `Editor`, `NivelPersonalizado`. Las dos del editor van **después** de `GameCompleted` para no mover los índices que usa `GameManager.PasarAlSiguienteNivel`.
+- `Intro` solo muestra los controles la primera vez (clave `ControlesMostrados` de `PlayerPrefs`); F12 (`HerramientasDesarrollador.cs`) la reinicia.
+
+## Trabajar en el repositorio
+
+- Las escenas y prefabs se editan desde el Editor de Unity. No edites a mano los archivos `.meta`.
+
+### Tests
+
+- Están en `Assets/Tests/Editor/PlayMode/` y se ejecutan como tests **EditMode**.
+- Desde el Editor: *Window > General > Test Runner > EditMode > Run All*.
+- Por línea de comandos, con el Editor cerrado (código de salida 0 = todo correcto):
+
+```
+Unity.exe -batchmode -nographics -projectPath <ruta> -runTests -testPlatform EditMode -testResults <resultados.xml>
+```
+
+- Para un solo test, añade `-testFilter "VasoControllerTests.Vaso1_SeRompeYDaPuntosCorrectos"`.
+- En EditMode no se ejecuta `Awake()` al usar `AddComponent`, así que los tests asignan `GameManager.Instance` a mano.
+- Los tests acceden por reflexión a `vidasText`, `puntosText`, `gameOverPanel`, `vidas`, `puntos` y `proximaVidaExtra` de `GameManager`: si se renombran, hay que actualizarlos.
+
+### Compilar para itch.io
+
+No hay script de compilación: se hace desde *File > Build Profiles* y se sube a mano a <https://osirisftw.itch.io/purrfect-chaos>.
+
+- Comprueba antes la lista y el orden de escenas.
+- **WebGL:** compresión Gzip y lienzo de 1280x720 ya configurados. Salida en `Builds/WebGL`; comprime el **contenido** de la carpeta (`index.html` en la raíz del zip) y márcalo como jugable en el navegador.
+- **Windows:** salida en `Builds/Windows`; comprime la carpeta y súbela como descarga.
+- Antes de publicar, sube la versión (*Player Settings > Version*), actualiza el README y el CHANGELOG, y crea la etiqueta `vX.Y.Z`. `Build/` y `Builds/` no se versionan.
+
+## Arquitectura
+
+### Managers
+
+- **`GameManager`:** singleton persistente. Guarda vidas, puntuación y vida extra en `PlayerPrefs`; al cargar cada escena de `escenasJugables` vuelve a buscar por nombre `TextVidas`, `TextPuntos`, `GameOverPanel` y `MenuManager`; pasa de nivel cuando no quedan vasos.
+- **`AudioManager`:** singleton persistente con fuentes de música, efectos e interfaz; volúmenes en `PlayerPrefs`.
+- **`PauseManager`:** uno por escena; cambia el mapa de acciones entre `Player` y `Menu` y detiene tiempo y audio.
+- **`SceneTransition`:** singleton persistente para los fundidos entre escenas.
+
+Los objetos de escena que necesiten los managers deben seguir esos nombres y buscarse de nuevo en `OnSceneLoaded`, sin guardar referencias entre escenas.
+
+### Juego
+
+- **`PlayerController`:** movimiento, cuerdas, ataque y muerte. El suelo se detecta con raycasts; en las cuerdas la posición se ajusta a la cuadrícula de 1 unidad; `PerformAttack` (evento de animación) golpea el pilar o vaso más cercano.
+- **`EnemyController`:** patrulla, detecta atascos y trepa cuerdas cambiando de capa (`EnemyIgnorePlatform`). Necesita un único objeto con la etiqueta `Player`.
+- **`VasoController` y `PilarController`:** objetos rompibles; el vaso avisa a `GameManager.VasoRoto()`.
+- **`Platforms/`, `ContenedorController`:** cuerdas, plataformas y contenedores (bloquean el descenso de los perros).
+- **`UI/`:** menús. Todo selector `>` se coloca con `SelectorUI.Posicionar`.
+
+### Editor de niveles
+
+- `ContextoNivelPersonalizado` pasa en memoria el hueco a jugar o editar.
+- `PersistenciaNivelesManager` guarda en `Application.persistentDataPath/niveles/nivel_slotN.json` (4 huecos).
+- `EditorNivelController` mueve el cursor, cambia el objeto de la casilla, añade plataformas de apoyo y elige el prefab de cuerda. Desactiva `EnemyController` en los perros colocados.
+- `CargadorNivelPersonalizadoController` crea el nivel en `Awake()`, antes de que `GameManager` busque los vasos.
+- **Atención:** todo `PlayerInput` cuyo script se suscriba a mano (`actions["Move"].performed += ...`) debe tener *Behavior* = **Invoke Unity Events**; con *Send Messages* lanza `MissingMethodException`.
+
+## Convenciones
+
+- Código, nombres, comentarios y mensajes en español.
+- La física depende de capas (`Player`, `PlayerClimbing`, `Dead`, `Rope`, `Plataforma`, `Container`, `EnemyIgnorePlatform`) y etiquetas (`Player`, `Enemy`, `Plataforma`, `Rope`).
+- Usa `FindAnyObjectByType<T>()` y `FindObjectsByType<T>()` sin modo de ordenación.
+- Las instancias de `InputSystem_Actions` creadas a mano se liberan en `OnDestroy()` (`Disable()` y `Dispose()`).
+
+## Documentación
+
+Cada tarea o idea vive en un solo sitio. Lo que se quita de un documento se mueve a otro, normalmente a [HISTORIAL.md](HISTORIAL.md). Los datos sin verificar se marcan «por confirmar». Nada de secretos.
+
+| Documento | Contenido |
+|---|---|
+| `README.md` | Qué es, controles, cómo ejecutarlo, tecnologías y enlaces; versión actual |
+| `TODO.md` | Solo lo abierto: *En proceso / siguiente*, *Por hacer* y *Pruebas*, con líneas `- [ ]`. Lo terminado y probado se borra (al CHANGELOG si afecta al jugador; si no, al HISTORIAL) |
+| `ROADMAP.md` | Ideas sin fecha y sección permanente *Ideas descartadas* |
+| `CHANGELOG.md` | Keep a Changelog y SemVer: `Added`, `Changed`, `Deprecated`, `Removed`, `Fixed`, `Security`, en ese orden y desde el punto de vista del jugador; sin fallos creados y corregidos en la misma versión sin publicar |
+| `Docs/HISTORIAL.md` | Archivo; solo se añade al final |
+
+## Git
+
+Commits en español, con verbo en infinitivo, asunto corto y cuerpo que explique el porqué. Trabaja en una rama, un tema por commit, y abre un PR; no se hace push directo a `main`.
