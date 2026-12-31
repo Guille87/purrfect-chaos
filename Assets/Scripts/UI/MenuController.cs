@@ -4,38 +4,61 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
+/// <summary>
+/// Menú principal y sus opciones de volumen.
+/// </summary>
 public class MenuController : MonoBehaviour
 {
     [Header("UI Elements")]
+    [Tooltip("Opción Jugar.")]
     public TextMeshProUGUI jugarText;
+    [Tooltip("Opción Editor.")]
     public TextMeshProUGUI editorText;
+    [Tooltip("Opción Mis Niveles.")]
     public TextMeshProUGUI misNivelesText;
+    [Tooltip("Opción Opciones.")]
     public TextMeshProUGUI opcionesText;
+    [Tooltip("Opción Salir.")]
     public TextMeshProUGUI salirText;
+    [Tooltip("Signo \">\" de la opción resaltada.")]
     public TextMeshProUGUI selectorText;
 
     [Header("Paneles Opciones")]
+    [Tooltip("Panel principal.")]
     public CanvasGroup panelMenuPrincipal;
+    [Tooltip("Panel de volumen.")]
     public CanvasGroup panelOpciones;
+    [Tooltip("Panel de niveles propios.")]
     public CanvasGroup panelMisNiveles;
 
     [Header("Mis Niveles")]
+    [Tooltip("Controlador de los niveles propios.")]
     public MenuMisNivelesController misNivelesController;
 
     [Header("Opciones UI")]
+    [Tooltip("Opción de volumen de música.")]
     public TextMeshProUGUI musicaText;
+    [Tooltip("Opción de volumen de efectos.")]
     public TextMeshProUGUI fxText;
+    [Tooltip("Opción Volver.")]
     public TextMeshProUGUI volverText;
+    [Tooltip("Volumen de música, de 0 a 10.")]
     public Slider musicaSlider;
+    [Tooltip("Volumen de efectos, de 0 a 10.")]
     public Slider fxSlider;
 
     [Header("Audio")]
+    [Tooltip("Música del menú.")]
     public AudioClip musicaMenu;
 
     [Header("SFX")]
+    [Tooltip("Sonido al moverse.")]
     public AudioClip sfx_menu_move;
+    [Tooltip("Sonido al entrar en un submenú.")]
     public AudioClip sfx_menu_select_in;
+    [Tooltip("Sonido al volver o salir.")]
     public AudioClip sfx_menu_select_out;
+    [Tooltip("Sonido al empezar a jugar.")]
     public AudioClip sfx_menu_select_play;
 
     private TextMeshProUGUI[] opcionesTexto;
@@ -85,6 +108,9 @@ public class MenuController : MonoBehaviour
         StartCoroutine(InicializarSelectorTrasLayout());
     }
 
+    /// <summary>
+    /// Coloca el selector cuando el diseño ya está calculado.
+    /// </summary>
     private IEnumerator InicializarSelectorTrasLayout()
     {
         yield return null;
@@ -126,6 +152,10 @@ public class MenuController : MonoBehaviour
         else if (enOpciones) VolverDelMenuOpciones();
     }
 
+    /// <summary>
+    /// Envía la dirección al menú activo.
+    /// </summary>
+    /// <param name="direccion">Dirección pulsada.</param>
     private void NavegarMenu(Vector2 direccion)
     {
         if (enMisNiveles)
@@ -151,6 +181,9 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Ejecuta la opción resaltada.
+    /// </summary>
     private void Seleccionar()
     {
         if (enMisNiveles)
@@ -178,6 +211,10 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Avanza en el menú principal, en círculo.
+    /// </summary>
+    /// <param name="direccion">-1 sube y 1 baja.</param>
     private void CambiarSeleccion(int direccion)
     {
         // Cambiar el índice seleccionado
@@ -195,6 +232,10 @@ public class MenuController : MonoBehaviour
         UpdateSelectorText();
     }
 
+    /// <summary>
+    /// Avanza en las opciones de volumen, en círculo.
+    /// </summary>
+    /// <param name="direccion">-1 sube y 1 baja.</param>
     private void CambiarSeleccionOpciones(int direccion)
     {
         opcionOpcionesSeleccionada += direccion;
@@ -209,6 +250,9 @@ public class MenuController : MonoBehaviour
         UpdateSeleccionOpciones();
     }
 
+    /// <summary>
+    /// Resalta la opción de volumen actual.
+    /// </summary>
     private void UpdateSeleccionOpciones()
     {
         ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
@@ -222,6 +266,10 @@ public class MenuController : MonoBehaviour
         PosicionarSelector(textosOpciones[opcionOpcionesSeleccionada]);
     }
 
+    /// <summary>
+    /// Sube o baja un paso el volumen resaltado y lo guarda.
+    /// </summary>
+    /// <param name="direccionX">Negativo baja y positivo sube.</param>
     private void AjustarSlider(float direccionX)
     {
         float paso = 1f;
@@ -248,6 +296,9 @@ public class MenuController : MonoBehaviour
         Debug.Log($"Volumen Música: {musicaSlider.value / 10f}, Volumen FX: {fxSlider.value / 10f}");
     }
 
+    /// <summary>
+    /// Resalta la opción principal actual.
+    /// </summary>
     private void UpdateSelectorText()
     {
         // Cambiar el texto del selector
@@ -274,11 +325,18 @@ public class MenuController : MonoBehaviour
         PosicionarSelector(opcionesTexto[opcionSeleccionada]);
     }
 
+    /// <summary>
+    /// Coloca el signo "&gt;" junto a un texto.
+    /// </summary>
+    /// <param name="objetivo">Texto resaltado.</param>
     private void PosicionarSelector(TextMeshProUGUI objetivo)
     {
         SelectorUI.Posicionar(selectorText, objetivo, EspacioSelector);
     }
 
+    /// <summary>
+    /// Empieza una partida nueva en el primer nivel.
+    /// </summary>
     private void Jugar()
     {
         AudioManager.PlaySound(sfx_menu_select_play);
@@ -301,6 +359,9 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Abre el editor con un nivel nuevo.
+    /// </summary>
     private void AbrirEditor()
     {
         AudioManager.PlaySound(sfx_menu_select_in);
@@ -316,6 +377,9 @@ public class MenuController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Muestra los niveles propios.
+    /// </summary>
     private void AbrirMisNiveles()
     {
         enMisNiveles = true;
@@ -333,6 +397,9 @@ public class MenuController : MonoBehaviour
         misNivelesController.MostrarPanel();
     }
 
+    /// <summary>
+    /// Vuelve de los niveles propios al menú principal.
+    /// </summary>
     public void VolverDelMenuMisNiveles()
     {
         AudioManager.PlaySound(sfx_menu_select_out);
@@ -350,6 +417,9 @@ public class MenuController : MonoBehaviour
         UpdateSelectorText();
     }
 
+    /// <summary>
+    /// Muestra las opciones de volumen.
+    /// </summary>
     private void Opciones()
     {
         enOpciones = true;
@@ -370,6 +440,9 @@ public class MenuController : MonoBehaviour
         UpdateSeleccionOpciones();
     }
 
+    /// <summary>
+    /// Vuelve de las opciones al menú principal.
+    /// </summary>
     private void VolverDelMenuOpciones()
     {
         AudioManager.PlaySound(sfx_menu_select_out);
@@ -390,6 +463,9 @@ public class MenuController : MonoBehaviour
         UpdateSelectorText();
     }
 
+    /// <summary>
+    /// Cierra el juego.
+    /// </summary>
     private void Salir()
     {
         AudioManager.PlaySound(sfx_menu_select_out);

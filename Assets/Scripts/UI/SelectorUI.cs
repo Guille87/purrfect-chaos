@@ -1,8 +1,17 @@
 using TMPro;
 using UnityEngine;
 
+/// <summary>
+/// Colocación del signo "&gt;" de los menús.
+/// </summary>
 public static class SelectorUI
 {
+    /// <summary>
+    /// Coloca el selector a la izquierda del texto, midiendo el tamaño real de ambos.
+    /// </summary>
+    /// <param name="selector">Texto del signo.</param>
+    /// <param name="objetivo">Opción resaltada.</param>
+    /// <param name="espacio">Separación.</param>
     public static void Posicionar(TextMeshProUGUI selector, TextMeshProUGUI objetivo, float espacio)
     {
         if (selector == null || objetivo == null) return;

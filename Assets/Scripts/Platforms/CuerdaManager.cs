@@ -3,13 +3,23 @@ using UnityEditor;
 #endif
 using UnityEngine;
 
+/// <summary>
+/// Genera una cuerda vertical a partir de sus tramos.
+/// </summary>
 public class CuerdaManager : MonoBehaviour
 {
+    [Tooltip("Tramo inferior.")]
     public GameObject cuerdaPlataformaPrefab; // Prefab de la primera cuerda
+    [Tooltip("Tramos superiores.")]
     public GameObject cuerdaContinuacionPrefab; // Prefab de las cuerdas de continuación
+    [Tooltip("Número de tramos.")]
     public int cantidadCuerdas = 5; // Número de cuerdas a generar
+    [Tooltip("Separación vertical entre tramos.")]
     public float alturaCuerda = 1f; // Distancia entre cuerdas
 
+    /// <summary>
+    /// Regenera los tramos en el Editor al cambiar un valor.
+    /// </summary>
     private void OnValidate()
     {
         if (!Application.isPlaying)
@@ -31,6 +41,9 @@ public class CuerdaManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Genera los tramos solo si la escena no los trae ya.
+    /// </summary>
     void Start()
     {
         // Si ya hay cuerdas en la escena (generadas en el editor), no crear nuevas
@@ -40,6 +53,9 @@ public class CuerdaManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Borra y vuelve a crear los tramos conservando el vínculo con el prefab.
+    /// </summary>
     void GenerarCuerdasEditor()
     {
         #if UNITY_EDITOR
@@ -76,6 +92,9 @@ public class CuerdaManager : MonoBehaviour
         #endif
     }
 
+    /// <summary>
+    /// Crea los tramos durante la partida.
+    /// </summary>
     void GenerarCuerdasRuntime()
     {
         // Eliminar cuerdas antiguas en tiempo de ejecución

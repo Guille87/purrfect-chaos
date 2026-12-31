@@ -4,6 +4,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Estado de la partida: vidas, puntuación, avance de niveles y Game Over. Persiste entre escenas.
+/// </summary>
 public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
@@ -14,21 +17,32 @@ public class GameManager : MonoBehaviour
     private TextMeshProUGUI puntosText;
 
     [Header("Gameplay")]
+    [Tooltip("Vidas al empezar una partida.")]
     public int vidasIniciales = 3;
+    [Tooltip("Puntos necesarios para cada vida extra.")]
     public int puntuacionVidaExtra = 2500;
+    [Tooltip("Máximo de vidas.")]
     public int maxVidas = 9;
 
     [Header("Audio")]
+    [Tooltip("Música de los niveles.")]
     public AudioClip stagesLoop;
+    [Tooltip("Sonido de vida extra.")]
     public AudioClip sfxLevelUp;
+    [Tooltip("Sonido al perder una vida.")]
     public AudioClip sfxLoseLife;
+    [Tooltip("Música de Game Over.")]
     public AudioClip musicGameOver;
+    [Tooltip("Música al completar un nivel; su duración marca la espera.")]
     public AudioClip Victory;
+    [Tooltip("Música de los créditos.")]
     public AudioClip musicCredits;
 
     [Header("Pausa")]
+    [Tooltip("Pausa de la escena actual; se vuelve a buscar en cada nivel.")]
     [SerializeField] private PauseManager pauseManager;
 
+    [Tooltip("Nombres de las escenas que son niveles.")]
     [SerializeField] private List<string> escenasJugables;
     private List<VasoController> vasosEnNivel = new List<VasoController>();
 
@@ -37,6 +51,9 @@ public class GameManager : MonoBehaviour
     private int proximaVidaExtra;
     private bool enTransicion = false; // Para evitar reinicios de música
 
+    /// <summary>
+    /// Vidas que quedan.
+    /// </summary>
     public int Vidas => vidas; // Propiedad para acceder a las vidas desde otros scripts
 
     private void Awake()
@@ -53,6 +70,11 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// En las escenas jugables vuelve a localizar la interfaz y los vasos, y pone la música.
+    /// </summary>
+    /// <param name="scene">Escena cargada.</param>
+    /// <param name="mode">Modo de carga.</param>
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         // Si estamos en la escena final de créditos
@@ -108,6 +130,9 @@ public class GameManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded; // Desuscribirse del evento al destruir el objeto
     }
     
+    /// <summary>
+    /// Recupera vidas y puntos guardados.
+    /// </summary>
     void Start()
     {
         if (Instance != this) return; // Evita que la instancia duplicada (a punto de ser destruida) haga trabajo de más
@@ -131,6 +156,10 @@ public class GameManager : MonoBehaviour
         ActualizarUI();
     }
 
+    /// <summary>
+    /// Suma puntos y concede una vida al alcanzar el umbral.
+    /// </summary>
+    /// <param name="cantidad">Puntos ganados.</param>
     public void SumarPuntos(int cantidad)
     {
         puntos += cantidad;
@@ -150,6 +179,10 @@ public class GameManager : MonoBehaviour
         ActualizarUI();
     }
 
+    /// <summary>
+    /// Resta una vida y guarda la partida.
+    /// </summary>
+    /// <param name="reproducirSonido">False si quien llama ya pone el sonido.</param>
     public void PerderVida(bool reproducirSonido = true)
     {
         if (vidas <= 0) return;
@@ -170,6 +203,9 @@ public class GameManager : MonoBehaviour
         ActualizarUI();
     }
 
+    /// <summary>
+    /// Refresca los textos de vidas y puntos.
+    /// </summary>
     private void ActualizarUI()
     {
         if (vidasText != null)
@@ -179,6 +215,10 @@ public class GameManager : MonoBehaviour
             puntosText.text = "Puntos: " + puntos;
     }
 
+    /// <summary>
+    /// Descuenta un vaso y, si era el último, completa el nivel.
+    /// </summary>
+    /// <param name="vaso">Vaso que se ha roto.</param>
     public void VasoRoto(VasoController vaso)
     {
         // Asegurarnos de que la lista está actualizada
@@ -196,6 +236,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene el juego mientras suena la música de victoria y cambia de nivel.
+    /// </summary>
     private IEnumerator EsperarYPasarNivel()
     {
         enTransicion = true;
@@ -216,6 +259,9 @@ public class GameManager : MonoBehaviour
         enTransicion = false;
     }
 
+    /// <summary>
+    /// Carga la siguiente escena según su índice; desde un nivel propio vuelve al menú.
+    /// </summary>
     private void PasarAlSiguienteNivel()
     {
         if (SceneManager.GetActiveScene().name == "NivelPersonalizado")
@@ -270,6 +316,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Vidas cargadas: " + vidas);
     }
 
+    /// <summary>
+    /// Pausa o reanuda el nivel actual.
+    /// </summary>
     public void TogglePause()
     {
         if (pauseManager != null)
@@ -278,6 +327,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Guarda la partida y recarga el nivel.
+    /// </summary>
     public void ReiniciarJuego()
     {
         // Guardar el estado de las vidas y los puntos al morir
@@ -289,6 +341,9 @@ public class GameManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
+    /// <summary>
+    /// Oculta el panel de Game Over.
+    /// </summary>
     public void OcultarGameOverPanel()
     {
         if (gameOverPanel != null)
@@ -303,6 +358,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Muestra el panel de Game Over.
+    /// </summary>
     public void MostrarGameOverPanel()
     {
         if (gameOverPanel != null)
@@ -317,6 +375,9 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Muestra el panel, pone su música y detiene el juego.
+    /// </summary>
     public void GameOver()
     {
         if (gameOverPanel != null)

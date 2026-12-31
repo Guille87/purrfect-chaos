@@ -5,15 +5,26 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Muestra los controles la primera vez que se abre el juego; después pasa directamente al menú.
+/// </summary>
 public class EscenaIntroController : MonoBehaviour
 {
+    [Tooltip("Animator del Neko que corre.")]
     [SerializeField] Animator nekoCorriendoAnimator; // Referencia al Animator del Neko
+    [Tooltip("Animator del Neko que trepa.")]
     [SerializeField] Animator nekoEscalandoAnimator; // Referencia al Animator del Neko
+    [Tooltip("Animator del Neko que ataca.")]
     [SerializeField] Animator nekoAtacandoAnimator; // Referencia al Animator del Neko
+    [Tooltip("Objeto del Neko que corre.")]
     [SerializeField] GameObject nekoCorriendoGO; // Referencia al GameObject que contiene el Neko corriendo
+    [Tooltip("Objeto del Neko que trepa.")]
     [SerializeField] GameObject nekoEscalandoGO; // Referencia al GameObject que contiene el Neko escalando
+    [Tooltip("Objeto del Neko que ataca.")]
     [SerializeField] GameObject nekoAtacandoGO; // Referencia al GameObject que contiene el Neko atacando
+    [Tooltip("Texto que invita a pulsar una tecla.")]
     [SerializeField] TextMeshProUGUI textContinuar; // TextMeshProUGUI para el texto de "Pulsa cualquier tecla"
+    [Tooltip("Segundos antes de mostrar el texto de continuar.")]
     [SerializeField] float tiempoEspera = 4f; // Tiempo de espera antes de mostrar "Pulsa cualquier tecla"
 
     private bool esperaTerminado = false;
@@ -49,6 +60,9 @@ public class EscenaIntroController : MonoBehaviour
         StartCoroutine(VerificarPrimeraVezYTransitar());
     }
 
+    /// <summary>
+    /// Decide si se muestran los controles o se va al menú.
+    /// </summary>
     private IEnumerator VerificarPrimeraVezYTransitar()
     {
         // Esperamos un breve momento para mostrar la pantalla negra
@@ -68,6 +82,9 @@ public class EscenaIntroController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Activa las tres demostraciones animadas de Neko.
+    /// </summary>
     private void MostrarNeko()
     {
         // Activamos el GameObject del Neko escalando
@@ -107,6 +124,9 @@ public class EscenaIntroController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Repite la animación de ataque cada segundo.
+    /// </summary>
     private IEnumerator RepetirAtaque()
     {
         while (true)
@@ -122,6 +142,9 @@ public class EscenaIntroController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Muestra los textos de los controles.
+    /// </summary>
     private void MostrarControles()
     {
         // Mostrar el contenido del CanvasTextos
@@ -134,6 +157,9 @@ public class EscenaIntroController : MonoBehaviour
     }
 
     // Coroutine para mostrar el mensaje de "Pulsa cualquier tecla"
+    /// <summary>
+    /// Tras la espera, hace aparecer el aviso para continuar.
+    /// </summary>
     private IEnumerator MostrarMensajeContinuar()
     {
         yield return new WaitForSeconds(tiempoEspera); // Esperamos el tiempo especificado antes de mostrar el mensaje
@@ -176,6 +202,9 @@ public class EscenaIntroController : MonoBehaviour
     }
 
     // Detecta si se presionó cualquier tecla del teclado o botón del gamepad
+    /// <summary>
+    /// Indica si se ha pulsado una tecla o un botón del mando en este fotograma.
+    /// </summary>
     private bool AnyKeyOrButtonPressed()
     {
         // Detecta cualquier tecla de teclado

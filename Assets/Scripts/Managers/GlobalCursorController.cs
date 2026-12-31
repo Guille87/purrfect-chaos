@@ -1,6 +1,9 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
+/// <summary>
+/// Oculta y bloquea el cursor del ratón en todas las escenas.
+/// </summary>
 public class GlobalCursorController : MonoBehaviour
 {
     private static GlobalCursorController instance;

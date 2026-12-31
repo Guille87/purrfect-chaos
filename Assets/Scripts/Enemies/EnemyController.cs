@@ -1,9 +1,14 @@
 using UnityEngine;
 
+/// <summary>
+/// IA de los perros: patrulla, cambia de sentido al atascarse y trepa por cuerdas hacia el jugador.
+/// </summary>
 public class EnemyController : MonoBehaviour
 {
     [Header("Configuración")]
+    [Tooltip("Velocidad al patrullar y trepar, en unidades por segundo.")]
     public float speed = 2f;
+    [Tooltip("Voltea el sprite según el sentido de la marcha.")]
     public bool flipSprite = true;
 
     private Rigidbody2D rb;
@@ -47,6 +52,9 @@ public class EnemyController : MonoBehaviour
         lastPosition = transform.position;
     }
 
+    /// <summary>
+    /// Decide en cada fotograma si trepar, moverse por la cuerda o patrullar.
+    /// </summary>
     void Update()
     {
         // Si no hay referencia al jugador, salir de la función
@@ -106,6 +114,9 @@ public class EnemyController : MonoBehaviour
         UpdateAnimation();
     }
 
+    /// <summary>
+    /// Gira hacia el jugador si mira en sentido contrario.
+    /// </summary>
     void TryFlipTowardsPlayer()
     {
         if (Mathf.Sign(player.position.x - transform.position.x) != Mathf.Sign(moveDirection))
@@ -116,6 +127,9 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Avanza en horizontal estando sobre una cuerda.
+    /// </summary>
     void MoveHorizontallyOnRope()
     {
         rb.gravityScale = ropeTouchCount > 0 ? 0f : 1f;
@@ -127,6 +141,9 @@ public class EnemyController : MonoBehaviour
             spriteRenderer.flipX = moveDirection < 0;
     }
 
+    /// <summary>
+    /// Patrulla en horizontal y cambia de sentido si apenas se ha movido.
+    /// </summary>
     void NormalMovement()
     {
         isClimbing = false;
@@ -153,6 +170,9 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Si hay una cuerda justo debajo, empieza a bajar por ella.
+    /// </summary>
     void TryDownToRopeBelow()
     {
         Vector2 origin = transform.position;
@@ -167,6 +187,10 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Sube o baja por la cuerda según dónde esté el jugador.
+    /// </summary>
+    /// <param name="verticalDistance">Altura del jugador respecto al perro.</param>
     void Climb(float verticalDistance)
     {
         rb.gravityScale = 0f;
@@ -174,6 +198,9 @@ public class EnemyController : MonoBehaviour
         UpdateAnimation();
     }
 
+    /// <summary>
+    /// Orienta la patrulla hacia el jugador.
+    /// </summary>
     void RecalculateDirection()
     {
         if (player == null) return;
@@ -182,6 +209,10 @@ public class EnemyController : MonoBehaviour
             spriteRenderer.flipX = moveDirection < 0;
     }
 
+    /// <summary>
+    /// Indica si se puede bajar por la cuerda sin plataforma ni contenedor que lo impidan.
+    /// </summary>
+    /// <param name="rope">Tramo de cuerda desde el que se comprueba.</param>
     bool CanClimbRope(Transform rope)
     {
         RaycastHit2D hit = Physics2D.Raycast(rope.position, Vector2.down, 2f, LayerMask.GetMask("Plataforma", "Container"));
@@ -190,11 +221,17 @@ public class EnemyController : MonoBehaviour
         return hit.collider == null;
     }
 
+    /// <summary>
+    /// Indica si el jugador está a la misma altura.
+    /// </summary>
     bool IsAlignedWithPlayer()
     {
         return Mathf.Abs(transform.position.y - player.position.y) < 0.01f;
     }
 
+    /// <summary>
+    /// Indica si no hay plataformas ni contenedores entre el perro y el jugador en horizontal.
+    /// </summary>
     bool HasClearPathToPlayer()
     {
         Vector2 direction = new Vector2(player.position.x - transform.position.x, 0).normalized;
@@ -203,6 +240,9 @@ public class EnemyController : MonoBehaviour
         return hit.collider == null;
     }
 
+    /// <summary>
+    /// Devuelve la cuerda centrada con el perro, o null si no hay.
+    /// </summary>
     Transform GetAlignedRope()
     {
         foreach (var hit in Physics2D.OverlapCircleAll(transform.position, 0.2f, LayerMask.GetMask("Rope")))
@@ -213,6 +253,9 @@ public class EnemyController : MonoBehaviour
         return null;
     }
 
+    /// <summary>
+    /// Elige la animación de trepar, correr o reposo.
+    /// </summary>
     void UpdateAnimation()
     {
         if (isClimbing)
@@ -235,6 +278,9 @@ public class EnemyController : MonoBehaviour
         currentAnimation = newAnimation;
     }
 
+    /// <summary>
+    /// Cuenta los tramos de cuerda tocados y mata al jugador al alcanzarlo.
+    /// </summary>
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Rope"))
@@ -253,6 +299,9 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Recupera la gravedad al dejar el último tramo de cuerda.
+    /// </summary>
     void OnTriggerExit2D(Collider2D other)
     {
         if (other.gameObject.layer == LayerMask.NameToLayer("Rope"))
@@ -265,6 +314,9 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Corrige la altura al chocar con el borde de una plataforma y da la vuelta al chocar con un contenedor.
+    /// </summary>
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Plataforma"))
@@ -322,6 +374,9 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Anota que ha dejado la plataforma para reorientarse al aterrizar.
+    /// </summary>
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Plataforma"))

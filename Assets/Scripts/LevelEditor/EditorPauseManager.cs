@@ -1,14 +1,22 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
+/// <summary>
+/// Pausa del editor de niveles: detiene el juego y cambia al mapa de acciones del menú.
+/// </summary>
 public class EditorPauseManager : MonoBehaviour
 {
+    [Tooltip("Panel del menú de pausa.")]
     public CanvasGroup pauseCanvasGroup;
+    [Tooltip("Controlador de las opciones de pausa.")]
     public EditorPauseMenuController pauseMenuController;
+    [Tooltip("PlayerInput del cursor.")]
     public PlayerInput playerInput;
 
     [Header("Audio Clips")]
+    [Tooltip("Sonido al pausar.")]
     public AudioClip pauseInClip;
+    [Tooltip("Sonido al reanudar.")]
     public AudioClip pauseOutClip;
 
     private bool isPaused = false;
@@ -24,6 +32,9 @@ public class EditorPauseManager : MonoBehaviour
             playerInput.enabled = true;
     }
 
+    /// <summary>
+    /// Pausa o reanuda.
+    /// </summary>
     public void TogglePause()
     {
         if (isPaused)
@@ -36,6 +47,9 @@ public class EditorPauseManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Detiene el juego y muestra el menú.
+    /// </summary>
     private void PauseGame()
     {
         if (isPaused) return;
@@ -55,6 +69,9 @@ public class EditorPauseManager : MonoBehaviour
         AudioListener.pause = true;
     }
 
+    /// <summary>
+    /// Reanuda el juego y oculta el menú.
+    /// </summary>
     private void ResumeGame()
     {
         if (!isPaused) return;

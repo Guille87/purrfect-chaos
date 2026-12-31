@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 
+/// <summary>
+/// Objetos que puede contener una casilla. El orden se guarda como número en el JSON: añade los nuevos al final.
+/// </summary>
 public enum TipoObjetoNivel
 {
     Vacio,
@@ -16,6 +19,9 @@ public enum TipoObjetoNivel
     Cuerda
 }
 
+/// <summary>
+/// Objeto colocado en una casilla de un nivel guardado.
+/// </summary>
 [Serializable]
 public class ObjetoNivelGuardado
 {
@@ -24,6 +30,9 @@ public class ObjetoNivelGuardado
     public TipoObjetoNivel tipo;
 }
 
+/// <summary>
+/// Contenido de un nivel propio tal como se guarda en JSON.
+/// </summary>
 [Serializable]
 public class DatosNivel
 {

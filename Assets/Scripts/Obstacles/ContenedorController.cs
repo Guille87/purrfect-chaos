@@ -1,6 +1,9 @@
 using System.Collections;
 using UnityEngine;
 
+/// <summary>
+/// Contenedor que cae una casilla al romperse lo que lo sostiene y atrapa a quien tenga debajo.
+/// </summary>
 public class ContenedorController : MonoBehaviour
 {
     private Animator animator;
@@ -10,7 +13,9 @@ public class ContenedorController : MonoBehaviour
     public bool SeEstaCayendo { get; private set; } = false;
 
     [Header("Audio")]
+    [Tooltip("Sonido de la caída.")]
     public AudioClip fallingSound;
+    [Tooltip("Sonido cuando atrapa al jugador.")]
     public AudioClip loseLifeSound;
 
     private void Awake()
@@ -18,12 +23,18 @@ public class ContenedorController : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+    /// <summary>
+    /// Lanza la animación e inicia la caída.
+    /// </summary>
     public void Romper()
     {
         animator.SetTrigger("Romper");
         StartCoroutine(Caer());
     }
 
+    /// <summary>
+    /// Baja el contenedor una casilla en cinco pasos.
+    /// </summary>
     private IEnumerator Caer()
     {
         yield return new WaitForSeconds(0.5f);  // Espera un poco antes de iniciar la caída
@@ -49,6 +60,10 @@ public class ContenedorController : MonoBehaviour
         SeEstaCayendo = false;  // Marcamos que el contenedor ya no se está cayendo
     }
 
+    /// <summary>
+    /// Oculta al atrapado; si es el jugador, pierde una vida.
+    /// </summary>
+    /// <param name="objetivo">Jugador o perro atrapado.</param>
     public void Atrapar(GameObject objetivo)
     {
         // Desactivamos el objeto atrapado
@@ -61,6 +76,9 @@ public class ContenedorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Reproduce con retraso el sonido de perder vida.
+    /// </summary>
     private IEnumerator EsperarYSonarPerderVida()
     {
         yield return new WaitForSeconds(0.5f); // Espera 0.5 segundos
@@ -72,6 +90,9 @@ public class ContenedorController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Resta la vida y reinicia el nivel o muestra Game Over.
+    /// </summary>
     private IEnumerator ReiniciarJuegoConRetraso()
     {
         yield return new WaitForSeconds(3f);  // Esperamos 3 segundos
