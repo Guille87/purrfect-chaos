@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class EditorPauseMenuController : MonoBehaviour
 {
@@ -35,7 +36,18 @@ public class EditorPauseMenuController : MonoBehaviour
     private void Awake()
     {
         controls = new InputSystem_Actions();
+
+        // Se suscribe una sola vez; abrir y cerrar el menú solo activa o desactiva el mapa "Menu".
+        controls.Menu.Navigate.performed += OnNavigatePerformed;
+        controls.Menu.Submit.performed += OnSubmitPerformed;
+        controls.Menu.Cancel.performed += OnCancelPerformed;
     }
+
+    private void OnNavigatePerformed(InputAction.CallbackContext ctx) => Navegar(ctx.ReadValue<Vector2>());
+
+    private void OnSubmitPerformed(InputAction.CallbackContext ctx) => Seleccionar();
+
+    private void OnCancelPerformed(InputAction.CallbackContext ctx) => Cancelar();
 
     private void OnDestroy()
     {
@@ -144,15 +156,12 @@ public class EditorPauseMenuController : MonoBehaviour
         SelectorUI.Posicionar(selector, objetivo, EspacioSelector);
     }
 
+    /// <summary>
+    /// Activa los controles del menú y muestra las opciones principales de la pausa.
+    /// </summary>
     public void MostrarMenuPrincipal()
     {
-        if (panelMenuContent != null && !panelMenuContent.interactable)
-        {
-            controls.Menu.Enable();
-            controls.Menu.Navigate.performed += ctx => Navegar(ctx.ReadValue<Vector2>());
-            controls.Menu.Submit.performed += ctx => Seleccionar();
-            controls.Menu.Cancel.performed += ctx => Cancelar();
-        }
+        controls.Menu.Enable();
 
         enGuardar = false;
         opcionSeleccionada = 0;

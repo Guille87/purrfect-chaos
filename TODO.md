@@ -4,7 +4,9 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## En proceso / siguiente
 
-Nada en curso ahora mismo.
+- [ ] Ordenar el proyecto: agrupar en carpetas los scripts sueltos de `Assets/Scripts/`, quitar código sin uso, borrar los audios duplicados de `Docs/Assets_de_audio/` (conservando su README) y añadir `.gitattributes`. Hecho cuando el juego compila, los tests pasan y todo funciona igual.
+- [ ] Documentar el código de `Assets/Scripts/` con comentarios XML y `[Tooltip]` en los campos del Inspector. Hecho cuando cada clase y método relevante tenga su `<summary>`.
+- [ ] Separar vidas y puntuación de `GameManager` y unificar la lógica de los menús, con tests (también para el guardado y las reglas de niveles). Hecho cuando los tests pasan y el juego se comporta igual.
 
 ## Por hacer
 
@@ -29,5 +31,6 @@ Nada en curso ahora mismo.
 
 ## Pruebas
 
+- [ ] En `Level1` y en el editor de niveles, abrir y cerrar la pausa tres veces y recorrer el menú y sus submenús. Hecho cuando cada pulsación mueve o selecciona una sola vez.
 - [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.

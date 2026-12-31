@@ -57,4 +57,37 @@ public class GameManagerTests
         int vidas = (int)typeof(GameManager).GetProperty("Vidas").GetValue(gameManager);
         Assert.AreEqual(4, vidas); // Verifica que se haya ganado una vida extra
     }
+
+    /// <summary>
+    /// Regresión: una partida nueva debe volver al primer umbral de vida extra.
+    /// Restaura las PlayerPrefs para no pisar la partida guardada de quien ejecuta el test.
+    /// </summary>
+    [Test]
+    public void IniciarNuevaPartida_ReiniciaElUmbralDeVidaExtra()
+    {
+        bool habiaVidas = PlayerPrefs.HasKey("Vidas");
+        bool habiaPuntos = PlayerPrefs.HasKey("Puntos");
+        int vidasGuardadas = PlayerPrefs.GetInt("Vidas");
+        int puntosGuardados = PlayerPrefs.GetInt("Puntos");
+
+        try
+        {
+            SetPrivateField("proximaVidaExtra", 15000); // Umbral arrastrado de una partida anterior
+
+            gameManager.IniciarNuevaPartida();
+            gameManager.SumarPuntos(5000);
+
+            Assert.AreEqual(4, gameManager.Vidas);
+        }
+        finally
+        {
+            if (habiaVidas) PlayerPrefs.SetInt("Vidas", vidasGuardadas);
+            else PlayerPrefs.DeleteKey("Vidas");
+
+            if (habiaPuntos) PlayerPrefs.SetInt("Puntos", puntosGuardados);
+            else PlayerPrefs.DeleteKey("Puntos");
+
+            PlayerPrefs.Save();
+        }
+    }
 }
