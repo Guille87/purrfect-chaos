@@ -41,7 +41,7 @@ public class ContenedorController : MonoBehaviour
 
         if (fallingSound != null)
         {
-            float volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
+            float volume = Preferencias.VolumenEfectos;
             AudioManager.PlaySoundWithPitch(fallingSound, volume, 2.25f); // Reproducir sonido de caída con un rango de pitch
         }
 

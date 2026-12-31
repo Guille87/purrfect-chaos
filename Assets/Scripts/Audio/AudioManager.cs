@@ -24,8 +24,8 @@ public class AudioManager : MonoBehaviour
             musicSource.loop = true;
             uiSource.ignoreListenerPause = true;
 
-            float musicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
-            float sfxVolume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
+            float musicVolume = Preferencias.VolumenMusica;
+            float sfxVolume = Preferencias.VolumenEfectos;
 
             musicSource.volume = musicVolume;
             sfxSource.volume = sfxVolume;

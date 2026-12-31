@@ -12,7 +12,12 @@ public static class PersistenciaNivelesManager
     /// </summary>
     public const int MAX_SLOTS = 4;
 
-    private static string CarpetaNiveles => Path.Combine(Application.persistentDataPath, "niveles");
+    /// <summary>
+    /// Carpeta que sustituye a la normal; solo la usan las pruebas. Null en el juego.
+    /// </summary>
+    public static string CarpetaAlternativa { get; set; }
+
+    private static string CarpetaNiveles => CarpetaAlternativa ?? Path.Combine(Application.persistentDataPath, "niveles");
 
     private static string RutaSlot(int slot) => Path.Combine(CarpetaNiveles, $"nivel_slot{slot}.json");
 

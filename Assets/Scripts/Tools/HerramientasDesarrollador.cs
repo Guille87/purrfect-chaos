@@ -10,7 +10,7 @@ public class HerramientasDesarrollador : MonoBehaviour
     {
         if (Keyboard.current != null && Keyboard.current[Key.F12].wasPressedThisFrame)
         {
-            PlayerPrefs.DeleteKey("ControlesMostrados");
+            PlayerPrefs.DeleteKey(Preferencias.ClaveControlesMostrados);
             PlayerPrefs.Save();
             Debug.Log("Clave 'ControlesMostrados' eliminada.");
         }

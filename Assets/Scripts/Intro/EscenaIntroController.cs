@@ -1,8 +1,6 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Controls;
 using UnityEngine.SceneManagement;
 
 /// <summary>
@@ -69,7 +67,7 @@ public class EscenaIntroController : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
 
         // Verificar si es la primera vez que se muestran los controles
-        if (PlayerPrefs.GetInt("ControlesMostrados", 0) == 1)
+        if (PlayerPrefs.GetInt(Preferencias.ClaveControlesMostrados, 0) == 1)
         {
             // Si ya se han mostrado los controles, cambiamos directamente a MenuPrincipal
             SceneManager.LoadScene("MenuPrincipal");
@@ -184,12 +182,12 @@ public class EscenaIntroController : MonoBehaviour
         // Verificamos si el jugador presiona cualquier tecla para continuar
         if (esperaTerminado && !keyPressed)
         {
-            if (AnyKeyOrButtonPressed())
+            if (EntradaUtil.CualquierTeclaOBoton())
             {
                 keyPressed = true; // Prevenimos que se detecte más de una vez
 
                 // Guardamos que ya se han mostrado los controles para que no aparezcan más
-                PlayerPrefs.SetInt("ControlesMostrados", 1);
+                PlayerPrefs.SetInt(Preferencias.ClaveControlesMostrados, 1);
                 PlayerPrefs.Save();
 
                 // Usamos el SceneTransition para cambiar la escena
@@ -199,31 +197,5 @@ public class EscenaIntroController : MonoBehaviour
                 }
             }
         }
-    }
-
-    // Detecta si se presionó cualquier tecla del teclado o botón del gamepad
-    /// <summary>
-    /// Indica si se ha pulsado una tecla o un botón del mando en este fotograma.
-    /// </summary>
-    private bool AnyKeyOrButtonPressed()
-    {
-        // Detecta cualquier tecla de teclado
-        if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame)
-            return true;
-
-        // Detecta cualquier botón de gamepad
-        if (Gamepad.current != null)
-        {
-            foreach (var control in Gamepad.current.allControls)
-            {
-                // Verifica si el control es un ButtonControl y si fue presionado este frame
-                if (control is ButtonControl button && button.wasPressedThisFrame)
-                {
-                    return true;
-                }
-            }
-        }
-
-        return false;
     }
 }
