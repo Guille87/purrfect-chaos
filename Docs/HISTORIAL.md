@@ -28,3 +28,7 @@ Se reescribió el historial de git y cambiaron los hashes a partir del 2026-07-2
 ## 2026-12-31 — Reorganización de scripts comprobada
 
 Se comprobó en el juego que, tras mover los scripts sueltos a `Managers`, `Intro` y `Movement`, funcionan la introducción, el cambio de nivel, el paso de un borde al otro y la vuelta al menú al perder las vidas. Esto cierra la tarea de *Pruebas* correspondiente de `TODO.md`.
+
+## 2026-12-31 — Refactorización de la partida y los menús comprobada
+
+Se comprobó en el juego que, tras separar la partida de `GameManager` y unificar la lógica de los menús, todo funciona. Esto cierra la tarea de *Pruebas* correspondiente de `TODO.md`. Con ella terminan las cuatro fases de la organización: fallos, orden, documentación del código y refactorización con tests.

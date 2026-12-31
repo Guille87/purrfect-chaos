@@ -15,11 +15,12 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ### Editor de niveles
 
+- [ ] En *Mis Niveles*, el aviso "Slot vacío. Usa Editor para crear un nivel." se queda en pantalla al moverse, al entrar en otro slot y al volver atrás (solo se borra al reabrir el panel; `MenuMisNivelesController`, `textoMensaje`). Hecho cuando desaparece al cambiar de opción o de pantalla.
 - [ ] En `Assets/Scenes/Editor.unity`, el objeto `TextMensaje` guarda el texto literal `""` (dos comillas) en vez de un texto vacío; se comprobó el 2026-12-05 y `TextVolverGuardar` está bien (`Volver`). Dejarlo en blanco con un espacio `" "`, como ya se hizo en `MenuPrincipal`. Hecho cuando el `m_text` de `TextMensaje` en el YAML de la escena deje de ser `'""'` y el mensaje de guardado se siga viendo bien al guardar un nivel.
 
 ### Integración continua
 
-- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.7.1f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con los 2 tests en verde.
+- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.7.1f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con todos los tests en verde.
 
 ### Documentación
 
@@ -34,6 +35,5 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## Pruebas
 
-- [ ] Tras separar la partida y unificar los menús: recorrer todos los menús (principal, opciones, Mis Niveles, pausa, pausa del editor), cambiar volúmenes, ganar y perder vidas, llegar a Game Over y pasar de nivel. Hecho cuando todo funciona igual.
 - [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.
