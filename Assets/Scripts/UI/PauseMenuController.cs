@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 public class PauseMenuController : MonoBehaviour
@@ -34,7 +35,15 @@ public class PauseMenuController : MonoBehaviour
     void Awake()
     {
         controls = new InputSystem_Actions();
+
+        // Se suscribe una sola vez; abrir y cerrar el menú solo activa o desactiva el mapa "Menu".
+        controls.Menu.Navigate.performed += OnNavigatePerformed;
+        controls.Menu.Submit.performed += OnSubmitPerformed;
     }
+
+    private void OnNavigatePerformed(InputAction.CallbackContext ctx) => Navegar(ctx.ReadValue<Vector2>());
+
+    private void OnSubmitPerformed(InputAction.CallbackContext ctx) => Seleccionar();
 
     void OnDestroy()
     {
@@ -155,16 +164,13 @@ public class PauseMenuController : MonoBehaviour
         selectorText.rectTransform.anchoredPosition = nuevaPos;
     }
 
+    /// <summary>
+    /// Activa los controles del menú y muestra las opciones principales de la pausa.
+    /// </summary>
     public void MostrarMenuPrincipal()
     {
-        if (panelMenuContent != null && !panelMenuContent.interactable)
-        {
-            controls.Menu.Enable();
-            controls.Menu.Navigate.performed += ctx => Navegar(ctx.ReadValue<Vector2>());
-            controls.Menu.Submit.performed += ctx => Seleccionar();
-            Debug.Log("Activando controles del menú");
-        }
-        
+        controls.Menu.Enable();
+
         enOpciones = false;
 
         panelOpciones.alpha = 0f;
@@ -221,11 +227,7 @@ public class PauseMenuController : MonoBehaviour
 
     public void CerrarMenu()
     {
-        // Desactiva controles del menú
-        controls.Menu.Navigate.performed -= ctx => Navegar(ctx.ReadValue<Vector2>());
-        controls.Menu.Submit.performed -= ctx => Seleccionar();
         controls.Menu.Disable();
-        Debug.Log("Controles del menú desactivados");
 
         // Oculta el panel
         panelMenuContent.alpha = 0f;
@@ -241,11 +243,8 @@ public class PauseMenuController : MonoBehaviour
     private void Salir()
     {
         AudioManager.PlayUISound(sfx_menu_select_out);
-        
-        controls.Menu.Navigate.performed -= ctx => Navegar(ctx.ReadValue<Vector2>());
-        controls.Menu.Submit.performed -= ctx => Seleccionar();
+
         controls.Menu.Disable();
-        Debug.Log("Controles del menú desactivados");
 
         SceneTransition fader = FindAnyObjectByType<SceneTransition>();
         if (fader != null) fader.TransitionToScene("MenuPrincipal");

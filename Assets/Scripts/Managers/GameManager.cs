@@ -253,10 +253,14 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Deja vidas, puntuación y umbral de vida extra como al empezar, y guarda la partida.
+    /// </summary>
     public void IniciarNuevaPartida()
     {
         vidas = vidasIniciales;
         puntos = 0;
+        proximaVidaExtra = puntuacionVidaExtra;
         
         PlayerPrefs.SetInt("Vidas", vidas);
         PlayerPrefs.SetInt("Puntos", puntos);
