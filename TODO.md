@@ -8,15 +8,6 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## Por hacer
 
-### Código
-
-- [ ] En `PlayerController.StartRopeSlideSound` se comprueba `footstepsSound` en vez de `ropeSlideSound`. Hecho cuando se compruebe el clip que se reproduce.
-- [ ] `PlataformaManager.deteccionCuerdaOffset` no se usa: quitar el campo. Hecho cuando compile y las plataformas se generen igual.
-
-### Editor de niveles
-
-- [ ] En `Assets/Scenes/Editor.unity`, el objeto `TextMensaje` guarda el texto literal `""` (dos comillas) en vez de un texto vacío; se comprobó el 2026-12-05 y `TextVolverGuardar` está bien (`Volver`). Dejarlo en blanco con un espacio `" "`, como ya se hizo en `MenuPrincipal`. Hecho cuando el `m_text` de `TextMensaje` en el YAML de la escena deje de ser `'""'` y el mensaje de guardado se siga viendo bien al guardar un nivel.
-
 ### Documentación
 
 - [ ] Actualizar `Docs/GDD_PurrfectChaos.md`, que sigue describiendo el proyecto como estaba al empezar:
@@ -30,5 +21,6 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## Pruebas
 
+- [ ] Tras los arreglos pequeños: oír el sonido de la cuerda al trepar, ver que las plataformas de los niveles se ven igual y guardar un nivel en el editor. Hecho cuando el sonido suena, no falta ninguna plataforma y no aparecen comillas en el mensaje.
 - [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.

@@ -18,8 +18,6 @@ public class PlataformaManager : MonoBehaviour
     public int extensionesDerecha = 2;    // Cantidad de plataformas a la derecha
     [Tooltip("Separación entre piezas.")]
     public float distanciaPlataformas = 1f;
-    [Tooltip("Sin uso en el código actual.")]
-    public float deteccionCuerdaOffset = 0.7f; // Distancia vertical para detectar cuerdas debajo
 
     /// <summary>
     /// Regenera las piezas en el Editor al cambiar un valor.
