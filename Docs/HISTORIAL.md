@@ -20,3 +20,7 @@ Se sustituyó por la descripción actual de los tests (2 tests activos y cómo l
 ## 2026-12-05 — Primera ejecución de los tests automáticos
 
 Se ejecutaron por primera vez los 2 tests en modo batch (EditMode). `GameManagerTests` pasaba; `VasoControllerTests.Vaso1_SeRompeYDaPuntosCorrectos` fallaba con `NullReferenceException` en `VasoController.Romper` porque en EditMode Unity no ejecuta `Awake()` y `GameManager.Instance` quedaba a `null`. El test se arregló asignando `GameManager.Instance` a mano y esperando con `LogAssert.Expect` el error "Destroy may not be called from edit mode" que provoca `Romper()`. Resultado final: 2/2 pasan. Esto cierra la tarea de *Pruebas* "Ejecutar los 2 tests automáticos" de `TODO.md`.
+
+## 2026-12-31 — Reescritura del historial
+
+Se reescribió el historial de git y cambiaron los hashes a partir del 2026-07-26. El commit de la 0.1.1 citado arriba como `4e253ed` es ahora `f25168a`; `a502936` (0.1) no cambia.
