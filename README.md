@@ -30,7 +30,7 @@ En el editor de niveles, las teclas de movimiento mueven el cursor por la cuadr�
 
 ## Ejecutar desde el código
 
-1. Instala **Unity 6000.4.0f1** con Unity Hub.
+1. Instala **Unity 6000.7.1f1** con Unity Hub.
 2. Clona el repositorio y ábrelo desde Unity Hub (la primera apertura tarda mientras se importan los assets).
 3. Abre `Assets/Scenes/Intro.unity` y pulsa Play.
 
@@ -38,11 +38,11 @@ Cómo compilar para WebGL y Windows, cómo lanzar los tests y la arquitectura es
 
 ## Tecnologías
 
-- Unity 6000.4.0f1, 2D con Universal Render Pipeline 17.4.0
+- Unity 6000.7.1f1, 2D con Universal Render Pipeline 17.7.0
 - C#
-- Input System 1.19.0 (nuevo sistema de entrada)
+- Input System 6.7.0 (nuevo sistema de entrada)
 - TextMeshPro
-- Unity Test Framework 1.6.0
+- Unity Test Framework 1.9.0
 - Pixel art hecho con LibreSprite
 
 ## Estructura de carpetas

@@ -14,12 +14,12 @@ Nada en curso ahora mismo.
 
 ### Integración continua
 
-- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.4.0f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con los 2 tests en verde.
+- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.7.1f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con los 2 tests en verde.
 
 ### Documentación
 
 - [ ] Actualizar `Docs/GDD_PurrfectChaos.md`, que sigue describiendo el proyecto como estaba al empezar:
-  - Motor: dice Unity `6000.0.25f1`; ahora es `6000.4.0f1`.
+  - Motor: dice Unity `6000.0.25f1`; ahora es `6000.7.1f1`.
   - Plataforma: dice solo PC; ahora también está en WebGL (navegador) en itch.io.
   - Sistema de guardado: dice que solo se usa `PlayerPrefs`; ahora los niveles propios se guardan en JSON (4 huecos).
   - Editor de niveles: figura como "posible uso futuro"; ya está hecho.
@@ -29,4 +29,6 @@ Nada en curso ahora mismo.
 
 ## Pruebas
 
+- [ ] Tras actualizar a Unity 6000.7.1f1: jugar en el Editor `Intro`, `Level1`–`Level5`, el editor de niveles y un nivel propio (controles, cuerdas, perros, sonido, menús y aspecto gráfico). Hecho cuando todo se comporta igual que antes.
+- [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.
