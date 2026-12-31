@@ -51,7 +51,6 @@ jobs:
         with:
           testMode: editmode
           cliVersion: v0.1.86
-          coverageEnabled: false
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           checkName: Resultado de los tests
 
