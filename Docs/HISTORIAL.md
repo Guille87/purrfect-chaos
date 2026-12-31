@@ -32,3 +32,7 @@ Se comprobó en el juego que, tras mover los scripts sueltos a `Managers`, `Intr
 ## 2026-12-31 — Refactorización de la partida y los menús comprobada
 
 Se comprobó en el juego que, tras separar la partida de `GameManager` y unificar la lógica de los menús, todo funciona. Esto cierra la tarea de *Pruebas* correspondiente de `TODO.md`. Con ella terminan las cuatro fases de la organización: fallos, orden, documentación del código y refactorización con tests.
+
+## 2026-12-31 — Aviso de slot vacío comprobado
+
+Se comprobó en el juego que el aviso de slot vacío de *Mis Niveles* desaparece al cambiar de opción. Esto cierra la tarea de *Pruebas* correspondiente de `TODO.md`.
