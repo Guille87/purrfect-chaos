@@ -58,4 +58,4 @@ jobs:
         if: always()
         with:
           name: resultados-tests
-          path: artifacts
+          path: artifacts/**/*.xml # Solo resultados: el registro de Unity puede llevar datos de la cuenta
