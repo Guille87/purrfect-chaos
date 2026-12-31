@@ -68,11 +68,7 @@ public class PauseMenuController : MonoBehaviour
 
     void Start()
     {
-        float savedMusicVolume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
-        float savedSFXVolume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
-
-        musicaSlider.value = savedMusicVolume * 10f;
-        fxSlider.value = savedSFXVolume * 10f;
+        AjustesVolumen.Cargar(musicaSlider, fxSlider);
     }
 
     /// <summary>
@@ -122,10 +118,7 @@ public class PauseMenuController : MonoBehaviour
     /// <param name="direccion">-1 sube y 1 baja.</param>
     void CambiarSeleccion(int direccion)
     {
-        opcionSeleccionada += direccion;
-        if (opcionSeleccionada < 0) opcionSeleccionada = textosPausa.Length - 1;
-        if (opcionSeleccionada >= textosPausa.Length) opcionSeleccionada = 0;
-
+        opcionSeleccionada = MenuUtil.Envolver(opcionSeleccionada + direccion, textosPausa.Length);
         AudioManager.PlayUISound(sfx_menu_move);
         ActualizarSelectorPrincipal();
     }
@@ -136,10 +129,7 @@ public class PauseMenuController : MonoBehaviour
     /// <param name="direccion">-1 sube y 1 baja.</param>
     private void CambiarSeleccionOpciones(int direccion)
     {
-        opcionOpcionesSeleccionada += direccion;
-        if (opcionOpcionesSeleccionada < 0) opcionOpcionesSeleccionada = textosOpciones.Length - 1;
-        if (opcionOpcionesSeleccionada >= textosOpciones.Length) opcionOpcionesSeleccionada = 0;
-
+        opcionOpcionesSeleccionada = MenuUtil.Envolver(opcionOpcionesSeleccionada + direccion, textosOpciones.Length);
         AudioManager.PlayUISound(sfx_menu_move);
         ActualizarSelectorOpciones();
     }
@@ -150,26 +140,15 @@ public class PauseMenuController : MonoBehaviour
     /// <param name="direccionX">Negativo baja y positivo sube.</param>
     private void AjustarSlider(float direccionX)
     {
-        float paso = 1f;
-
         if (opcionOpcionesSeleccionada == 0) // Música
         {
-            musicaSlider.value = Mathf.Clamp(musicaSlider.value + paso * Mathf.Sign(direccionX), 0, 10);
-            float normalized = musicaSlider.value / 10f;
-            AudioManager.SetMusicVolume(normalized);
-            PlayerPrefs.SetFloat("MusicVolume", normalized);
+            AjustesVolumen.AjustarMusica(musicaSlider, direccionX);
         }
         else if (opcionOpcionesSeleccionada == 1) // FX
         {
-            fxSlider.value = Mathf.Clamp(fxSlider.value + paso * Mathf.Sign(direccionX), 0, 10);
-            float normalized = fxSlider.value / 10f;
-            AudioManager.SetSFXVolume(normalized);
-            PlayerPrefs.SetFloat("SFXVolume", normalized);
-            AudioManager.PlayUISound(sfx_menu_move);
+            AjustesVolumen.AjustarEfectos(fxSlider, direccionX);
+            AudioManager.PlayUISound(sfx_menu_move); // Para oír el nuevo volumen
         }
-
-        PlayerPrefs.Save();
-        Debug.Log($"Volumen Música: {musicaSlider.value / 10f}, Volumen FX: {fxSlider.value / 10f}");
     }
 
     /// <summary>
@@ -177,15 +156,8 @@ public class PauseMenuController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorPrincipal()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosPausa.Length; i++)
-        {
-            textosPausa[i].color = (i == opcionSeleccionada) ? Color.yellow : baseColor;
-        }
-
-        Vector2 nuevaPos = posicionBaseSelector + new Vector2(0, separacionY * opcionSeleccionada);
-        selectorText.rectTransform.anchoredPosition = nuevaPos;
+        MenuUtil.Resaltar(textosPausa, opcionSeleccionada);
+        selectorText.rectTransform.anchoredPosition = posicionBaseSelector + new Vector2(0, separacionY * opcionSeleccionada);
     }
 
     /// <summary>
@@ -193,15 +165,8 @@ public class PauseMenuController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorOpciones()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosOpciones.Length; i++)
-        {
-            textosOpciones[i].color = (i == opcionOpcionesSeleccionada) ? Color.yellow : baseColor;
-        }
-
-        Vector2 nuevaPos = posicionBaseSelectorOpciones + new Vector2(0, separacionYOpciones * opcionOpcionesSeleccionada);
-        selectorText.rectTransform.anchoredPosition = nuevaPos;
+        MenuUtil.Resaltar(textosOpciones, opcionOpcionesSeleccionada);
+        selectorText.rectTransform.anchoredPosition = posicionBaseSelectorOpciones + new Vector2(0, separacionYOpciones * opcionOpcionesSeleccionada);
     }
 
     /// <summary>
@@ -213,13 +178,8 @@ public class PauseMenuController : MonoBehaviour
 
         enOpciones = false;
 
-        panelOpciones.alpha = 0f;
-        panelOpciones.interactable = false;
-        panelOpciones.blocksRaycasts = false;
-
-        panelMenuContent.alpha = 1f;
-        panelMenuContent.interactable = true;
-        panelMenuContent.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelOpciones, false);
+        MenuUtil.MostrarPanel(panelMenuContent, true);
 
         ActualizarSelectorPrincipal();
     }
@@ -231,13 +191,8 @@ public class PauseMenuController : MonoBehaviour
     {
         enOpciones = true;
 
-        panelMenuContent.alpha = 0f;
-        panelMenuContent.interactable = false;
-        panelMenuContent.blocksRaycasts = false;
-
-        panelOpciones.alpha = 1f;
-        panelOpciones.interactable = true;
-        panelOpciones.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelMenuContent, false);
+        MenuUtil.MostrarPanel(panelOpciones, true);
 
         opcionOpcionesSeleccionada = 0;
         ActualizarSelectorOpciones();
@@ -252,13 +207,8 @@ public class PauseMenuController : MonoBehaviour
     {
         enOpciones = false;
 
-        panelOpciones.alpha = 0f;
-        panelOpciones.interactable = false;
-        panelOpciones.blocksRaycasts = false;
-
-        panelMenuContent.alpha = 1f;
-        panelMenuContent.interactable = true;
-        panelMenuContent.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelOpciones, false);
+        MenuUtil.MostrarPanel(panelMenuContent, true);
 
         ActualizarSelectorPrincipal();
         AudioManager.PlayUISound(sfx_menu_select_out);
@@ -281,15 +231,8 @@ public class PauseMenuController : MonoBehaviour
     {
         controls.Menu.Disable();
 
-        // Oculta el panel
-        panelMenuContent.alpha = 0f;
-        panelMenuContent.interactable = false;
-        panelMenuContent.blocksRaycasts = false;
-
-        // Por si acaso, también el submenú
-        panelOpciones.alpha = 0f;
-        panelOpciones.interactable = false;
-        panelOpciones.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelMenuContent, false);
+        MenuUtil.MostrarPanel(panelOpciones, false);
     }
 
     /// <summary>

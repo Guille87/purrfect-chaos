@@ -132,10 +132,7 @@ public class EditorPauseMenuController : MonoBehaviour
     /// <param name="direccion">-1 sube y 1 baja.</param>
     private void CambiarSeleccion(int direccion)
     {
-        opcionSeleccionada += direccion;
-        if (opcionSeleccionada < 0) opcionSeleccionada = textosPausa.Length - 1;
-        if (opcionSeleccionada >= textosPausa.Length) opcionSeleccionada = 0;
-
+        opcionSeleccionada = MenuUtil.Envolver(opcionSeleccionada + direccion, textosPausa.Length);
         AudioManager.PlayUISound(sfx_menu_move);
         ActualizarSelectorPrincipal();
     }
@@ -146,11 +143,7 @@ public class EditorPauseMenuController : MonoBehaviour
     /// <param name="direccion">-1 sube y 1 baja.</param>
     private void CambiarSeleccionSlot(int direccion)
     {
-        int total = textosSlots.Length + 1;
-        slotSeleccionado += direccion;
-        if (slotSeleccionado < 0) slotSeleccionado = total - 1;
-        if (slotSeleccionado >= total) slotSeleccionado = 0;
-
+        slotSeleccionado = MenuUtil.Envolver(slotSeleccionado + direccion, textosSlots.Length + 1); // +1 por "Volver"
         AudioManager.PlayUISound(sfx_menu_move);
         ActualizarSelectorGuardar();
     }
@@ -160,13 +153,7 @@ public class EditorPauseMenuController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorPrincipal()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosPausa.Length; i++)
-        {
-            textosPausa[i].color = (i == opcionSeleccionada) ? Color.yellow : baseColor;
-        }
-
+        MenuUtil.Resaltar(textosPausa, opcionSeleccionada);
         PosicionarSelector(selectorText, textosPausa[opcionSeleccionada]);
     }
 
@@ -175,15 +162,9 @@ public class EditorPauseMenuController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorGuardar()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosSlots.Length; i++)
-        {
-            textosSlots[i].color = (i == slotSeleccionado) ? Color.yellow : baseColor;
-        }
-
         bool volverSeleccionado = slotSeleccionado == textosSlots.Length;
-        if (textoVolverGuardar != null) textoVolverGuardar.color = volverSeleccionado ? Color.yellow : baseColor;
+        MenuUtil.Resaltar(textosSlots, slotSeleccionado);
+        MenuUtil.Colorear(textoVolverGuardar, volverSeleccionado);
 
         TextMeshProUGUI objetivo = volverSeleccionado ? textoVolverGuardar : textosSlots[slotSeleccionado];
         PosicionarSelector(selectorGuardarText, objetivo);
@@ -208,13 +189,8 @@ public class EditorPauseMenuController : MonoBehaviour
 
         RefrescarNombresDeSlots();
 
-        panelGuardar.alpha = 0f;
-        panelGuardar.interactable = false;
-        panelGuardar.blocksRaycasts = false;
-
-        panelMenuContent.alpha = 1f;
-        panelMenuContent.interactable = true;
-        panelMenuContent.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelGuardar, false);
+        MenuUtil.MostrarPanel(panelMenuContent, true);
 
         ActualizarSelectorPrincipal();
     }
@@ -234,13 +210,8 @@ public class EditorPauseMenuController : MonoBehaviour
         enGuardar = true;
         slotSeleccionado = 0;
 
-        panelMenuContent.alpha = 0f;
-        panelMenuContent.interactable = false;
-        panelMenuContent.blocksRaycasts = false;
-
-        panelGuardar.alpha = 1f;
-        panelGuardar.interactable = true;
-        panelGuardar.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelMenuContent, false);
+        MenuUtil.MostrarPanel(panelGuardar, true);
 
         RefrescarNombresDeSlots();
         ActualizarSelectorGuardar();
@@ -255,13 +226,8 @@ public class EditorPauseMenuController : MonoBehaviour
     {
         enGuardar = false;
 
-        panelGuardar.alpha = 0f;
-        panelGuardar.interactable = false;
-        panelGuardar.blocksRaycasts = false;
-
-        panelMenuContent.alpha = 1f;
-        panelMenuContent.interactable = true;
-        panelMenuContent.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelGuardar, false);
+        MenuUtil.MostrarPanel(panelMenuContent, true);
 
         ActualizarSelectorPrincipal();
         AudioManager.PlayUISound(sfx_menu_select_out);
@@ -314,13 +280,8 @@ public class EditorPauseMenuController : MonoBehaviour
     {
         controls.Menu.Disable();
 
-        panelMenuContent.alpha = 0f;
-        panelMenuContent.interactable = false;
-        panelMenuContent.blocksRaycasts = false;
-
-        panelGuardar.alpha = 0f;
-        panelGuardar.interactable = false;
-        panelGuardar.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelMenuContent, false);
+        MenuUtil.MostrarPanel(panelGuardar, false);
     }
 
     private void VolverAlMenuPrincipal()

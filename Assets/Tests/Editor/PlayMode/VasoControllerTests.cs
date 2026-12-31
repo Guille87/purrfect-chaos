@@ -28,10 +28,6 @@ public class VasoControllerTests
         typeof(GameManager).GetField("vidasText", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gm, vidasText);
         typeof(GameManager).GetField("puntosText", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(gm, puntosText);
 
-        // Acceder por reflexión para simular valores privados
-        var puntosField = typeof(GameManager).GetField("puntos", BindingFlags.NonPublic | BindingFlags.Instance);
-        puntosField.SetValue(gm, 0);
-
         // Crear un Vaso1
         var vasoGO = new GameObject("Vaso1");
 
@@ -56,8 +52,7 @@ public class VasoControllerTests
 
         yield return null;
 
-        int puntos = (int)puntosField.GetValue(gm);
-        Assert.AreEqual(100, puntos);
+        Assert.AreEqual(100, gm.Puntos);
 
         Object.DestroyImmediate(vasoGO);
         GameManager.Instance = null;

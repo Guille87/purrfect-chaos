@@ -46,15 +46,21 @@ public class GameManager : MonoBehaviour
     [SerializeField] private List<string> escenasJugables;
     private List<VasoController> vasosEnNivel = new List<VasoController>();
 
-    private int vidas;
-    private int puntos;
-    private int proximaVidaExtra;
+    private Partida partida;
     private bool enTransicion = false; // Para evitar reinicios de música
+
+    // Se crea al usarla por primera vez, con los valores del Inspector (en EditMode no se ejecuta Awake)
+    private Partida Partida => partida ??= new Partida(vidasIniciales, puntuacionVidaExtra, maxVidas);
 
     /// <summary>
     /// Vidas que quedan.
     /// </summary>
-    public int Vidas => vidas; // Propiedad para acceder a las vidas desde otros scripts
+    public int Vidas => Partida.Vidas;
+
+    /// <summary>
+    /// Puntos de la partida.
+    /// </summary>
+    public int Puntos => Partida.Puntos;
 
     private void Awake()
     {
@@ -82,7 +88,7 @@ public class GameManager : MonoBehaviour
         {
             if (musicCredits != null)
             {
-                float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+                float volume = Preferencias.VolumenMusica;
                 AudioManager.PlayMusic(musicCredits, volume);
             }
             return; // Salir sin hacer lo de escenas jugables
@@ -110,7 +116,7 @@ public class GameManager : MonoBehaviour
             {
                 if (stagesLoop != null)
                 {
-                    float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+                    float volume = Preferencias.VolumenMusica;
                     AudioManager.PlayMusic(stagesLoop, volume);
                 }
                 else
@@ -137,22 +143,7 @@ public class GameManager : MonoBehaviour
     {
         if (Instance != this) return; // Evita que la instancia duplicada (a punto de ser destruida) haga trabajo de más
 
-        // Cargar las vidas y puntos guardados o establecer valores iniciales
-        vidas = PlayerPrefs.GetInt("Vidas", vidasIniciales);
-        puntos = PlayerPrefs.GetInt("Puntos", 0);
-
-        // Si no tienes vidas, reiniciar a vidasIniciales
-        if (vidas <= 0)
-        {
-            vidas = vidasIniciales;
-            puntos = 0;
-            PlayerPrefs.SetInt("Vidas", vidas);
-            PlayerPrefs.SetInt("Puntos", puntos);
-            PlayerPrefs.Save();
-        }
-        
-        proximaVidaExtra = puntuacionVidaExtra;
-
+        Partida.Cargar();
         ActualizarUI();
     }
 
@@ -162,18 +153,9 @@ public class GameManager : MonoBehaviour
     /// <param name="cantidad">Puntos ganados.</param>
     public void SumarPuntos(int cantidad)
     {
-        puntos += cantidad;
-
-        if (vidas < maxVidas && puntos >= proximaVidaExtra)
+        if (Partida.SumarPuntos(cantidad) && sfxLevelUp != null)
         {
-            vidas++;
-            proximaVidaExtra += puntuacionVidaExtra;
-
-            if (sfxLevelUp != null)
-            {
-                float volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
-                AudioManager.PlaySound(sfxLevelUp, volume);
-            }
+            AudioManager.PlaySound(sfxLevelUp, Preferencias.VolumenEfectos);
         }
 
         ActualizarUI();
@@ -185,21 +167,14 @@ public class GameManager : MonoBehaviour
     /// <param name="reproducirSonido">False si quien llama ya pone el sonido.</param>
     public void PerderVida(bool reproducirSonido = true)
     {
-        if (vidas <= 0) return;
-
-        vidas--;
+        if (!Partida.PerderVida()) return;
 
         if (reproducirSonido && sfxLoseLife != null)
         {
-            float volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
-            AudioManager.PlaySound(sfxLoseLife, volume);
+            AudioManager.PlaySound(sfxLoseLife, Preferencias.VolumenEfectos);
         }
 
-        // Guardar las nuevas vidas y puntos
-        PlayerPrefs.SetInt("Vidas", vidas);
-        PlayerPrefs.SetInt("Puntos", puntos);
-        PlayerPrefs.Save();
-
+        Partida.Guardar();
         ActualizarUI();
     }
 
@@ -209,10 +184,10 @@ public class GameManager : MonoBehaviour
     private void ActualizarUI()
     {
         if (vidasText != null)
-            vidasText.text = "Vidas: " + vidas;
+            vidasText.text = "Vidas: " + Vidas;
         
         if (puntosText != null)
-            puntosText.text = "Puntos: " + puntos;
+            puntosText.text = "Puntos: " + Puntos;
     }
 
     /// <summary>
@@ -245,7 +220,7 @@ public class GameManager : MonoBehaviour
         
         if (Victory != null)
         {
-            float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+            float volume = Preferencias.VolumenMusica;
             AudioManager.PlayMusic(Victory, volume, loop: false);
         }
 
@@ -304,16 +279,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void IniciarNuevaPartida()
     {
-        vidas = vidasIniciales;
-        puntos = 0;
-        proximaVidaExtra = puntuacionVidaExtra;
-        
-        PlayerPrefs.SetInt("Vidas", vidas);
-        PlayerPrefs.SetInt("Puntos", puntos);
-        PlayerPrefs.Save();
-        
-        Debug.Log("Vidas iniciales: " + vidasIniciales);
-        Debug.Log("Vidas cargadas: " + vidas);
+        Partida.Reiniciar();
+        Partida.Guardar();
     }
 
     /// <summary>
@@ -332,12 +299,8 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void ReiniciarJuego()
     {
-        // Guardar el estado de las vidas y los puntos al morir
-        PlayerPrefs.SetInt("Vidas", vidas);
-        PlayerPrefs.SetInt("Puntos", puntos);
-        PlayerPrefs.Save();
-        
-        // Cargar la escena de nuevo
+        Partida.Guardar(); // Conservar vidas y puntos al recargar
+
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
@@ -348,13 +311,7 @@ public class GameManager : MonoBehaviour
     {
         if (gameOverPanel != null)
         {
-            CanvasGroup cg = gameOverPanel.GetComponent<CanvasGroup>();
-            if (cg != null)
-            {
-                cg.alpha = 0f; // Invisible
-                cg.interactable = false;
-                cg.blocksRaycasts = false;
-            }
+            MenuUtil.MostrarPanel(gameOverPanel.GetComponent<CanvasGroup>(), false);
         }
     }
 
@@ -365,13 +322,7 @@ public class GameManager : MonoBehaviour
     {
         if (gameOverPanel != null)
         {
-            CanvasGroup cg = gameOverPanel.GetComponent<CanvasGroup>();
-            if (cg != null)
-            {
-                cg.alpha = 1f; // Visible
-                cg.interactable = true;
-                cg.blocksRaycasts = true;
-            }
+            MenuUtil.MostrarPanel(gameOverPanel.GetComponent<CanvasGroup>(), true);
         }
     }
 
@@ -387,7 +338,7 @@ public class GameManager : MonoBehaviour
 
         if (musicGameOver != null)
         {
-            float volume = PlayerPrefs.GetFloat("MusicVolume", 0.5f);
+            float volume = Preferencias.VolumenMusica;
             AudioManager.PlayMusic(musicGameOver, volume);
         }
 

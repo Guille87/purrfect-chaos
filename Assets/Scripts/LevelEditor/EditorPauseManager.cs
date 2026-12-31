@@ -93,12 +93,7 @@ public class EditorPauseManager : MonoBehaviour
 
     private void ShowPauseMenu()
     {
-        if (pauseCanvasGroup != null)
-        {
-            pauseCanvasGroup.alpha = 1f;
-            pauseCanvasGroup.interactable = true;
-            pauseCanvasGroup.blocksRaycasts = true;
-        }
+        MenuUtil.MostrarPanel(pauseCanvasGroup, true);
 
         if (pauseMenuController != null)
         {
@@ -108,11 +103,6 @@ public class EditorPauseManager : MonoBehaviour
 
     private void HidePauseMenu()
     {
-        if (pauseCanvasGroup != null)
-        {
-            pauseCanvasGroup.alpha = 0f;
-            pauseCanvasGroup.interactable = false;
-            pauseCanvasGroup.blocksRaycasts = false;
-        }
+        MenuUtil.MostrarPanel(pauseCanvasGroup, false);
     }
 }

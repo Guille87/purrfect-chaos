@@ -70,24 +70,11 @@ public class MenuMisNivelesController : MonoBehaviour
         slotSeleccionado = 0;
 
         RefrescarSlots();
-        MostrarCanvasGroup(panelListaSlots, true);
+        MenuUtil.MostrarPanel(panelListaSlots, true);
         OcultarSubPaneles();
         ActualizarSelectorSlots();
 
         if (textoMensaje != null) textoMensaje.text = "";
-    }
-
-    /// <summary>
-    /// Muestra u oculta un panel.
-    /// </summary>
-    /// <param name="grupo">Panel.</param>
-    /// <param name="visible">Si debe verse.</param>
-    private static void MostrarCanvasGroup(CanvasGroup grupo, bool visible)
-    {
-        if (grupo == null) return;
-        grupo.alpha = visible ? 1f : 0f;
-        grupo.interactable = visible;
-        grupo.blocksRaycasts = visible;
     }
 
     /// <summary>
@@ -102,17 +89,17 @@ public class MenuMisNivelesController : MonoBehaviour
         switch (estado)
         {
             case Estado.ListaSlots:
-                slotSeleccionado = Wrap(slotSeleccionado + paso, textosSlots.Length + 1);
+                slotSeleccionado = MenuUtil.Envolver(slotSeleccionado + paso, textosSlots.Length + 1);
                 AudioManager.PlaySound(sfx_menu_move);
                 ActualizarSelectorSlots();
                 break;
             case Estado.Acciones:
-                accionSeleccionada = Wrap(accionSeleccionada + paso, textosAcciones.Length);
+                accionSeleccionada = MenuUtil.Envolver(accionSeleccionada + paso, textosAcciones.Length);
                 AudioManager.PlaySound(sfx_menu_move);
                 ActualizarSelectorAcciones();
                 break;
             case Estado.ConfirmarBorrado:
-                confirmarSeleccionado = Wrap(confirmarSeleccionado + paso, textosConfirmar.Length);
+                confirmarSeleccionado = MenuUtil.Envolver(confirmarSeleccionado + paso, textosConfirmar.Length);
                 AudioManager.PlaySound(sfx_menu_move);
                 ActualizarSelectorConfirmar();
                 break;
@@ -191,10 +178,8 @@ public class MenuMisNivelesController : MonoBehaviour
         estado = Estado.Acciones;
         accionSeleccionada = 0;
 
-        MostrarCanvasGroup(panelListaSlots, false);
-        panelAcciones.alpha = 1f;
-        panelAcciones.interactable = true;
-        panelAcciones.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelListaSlots, false);
+        MenuUtil.MostrarPanel(panelAcciones, true);
 
         ActualizarSelectorAcciones();
         AudioManager.PlaySound(sfx_menu_select_in);
@@ -207,7 +192,7 @@ public class MenuMisNivelesController : MonoBehaviour
     {
         estado = Estado.ListaSlots;
 
-        MostrarCanvasGroup(panelListaSlots, true);
+        MenuUtil.MostrarPanel(panelListaSlots, true);
         OcultarSubPaneles();
         ActualizarSelectorSlots();
         AudioManager.PlaySound(sfx_menu_select_out);
@@ -221,13 +206,9 @@ public class MenuMisNivelesController : MonoBehaviour
         estado = Estado.ConfirmarBorrado;
         confirmarSeleccionado = 1; // Por defecto "No"
 
-        panelAcciones.alpha = 0f;
-        panelAcciones.interactable = false;
-        panelAcciones.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelAcciones, false);
 
-        panelConfirmarBorrado.alpha = 1f;
-        panelConfirmarBorrado.interactable = true;
-        panelConfirmarBorrado.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelConfirmarBorrado, true);
 
         ActualizarSelectorConfirmar();
     }
@@ -239,13 +220,9 @@ public class MenuMisNivelesController : MonoBehaviour
     {
         estado = Estado.Acciones;
 
-        panelConfirmarBorrado.alpha = 0f;
-        panelConfirmarBorrado.interactable = false;
-        panelConfirmarBorrado.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelConfirmarBorrado, false);
 
-        panelAcciones.alpha = 1f;
-        panelAcciones.interactable = true;
-        panelAcciones.blocksRaycasts = true;
+        MenuUtil.MostrarPanel(panelAcciones, true);
 
         ActualizarSelectorAcciones();
     }
@@ -255,13 +232,9 @@ public class MenuMisNivelesController : MonoBehaviour
     /// </summary>
     private void OcultarSubPaneles()
     {
-        panelAcciones.alpha = 0f;
-        panelAcciones.interactable = false;
-        panelAcciones.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelAcciones, false);
 
-        panelConfirmarBorrado.alpha = 0f;
-        panelConfirmarBorrado.interactable = false;
-        panelConfirmarBorrado.blocksRaycasts = false;
+        MenuUtil.MostrarPanel(panelConfirmarBorrado, false);
     }
 
     /// <summary>
@@ -311,15 +284,9 @@ public class MenuMisNivelesController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorSlots()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosSlots.Length; i++)
-        {
-            textosSlots[i].color = (i == slotSeleccionado) ? Color.yellow : baseColor;
-        }
-
         bool volverSeleccionado = slotSeleccionado == textosSlots.Length;
-        if (textoVolverSlots != null) textoVolverSlots.color = volverSeleccionado ? Color.yellow : baseColor;
+        MenuUtil.Resaltar(textosSlots, slotSeleccionado);
+        MenuUtil.Colorear(textoVolverSlots, volverSeleccionado);
 
         TextMeshProUGUI objetivo = volverSeleccionado ? textoVolverSlots : textosSlots[slotSeleccionado];
         PosicionarSelector(selectorSlotsText, objetivo);
@@ -330,13 +297,7 @@ public class MenuMisNivelesController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorAcciones()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosAcciones.Length; i++)
-        {
-            textosAcciones[i].color = (i == accionSeleccionada) ? Color.yellow : baseColor;
-        }
-
+        MenuUtil.Resaltar(textosAcciones, accionSeleccionada);
         PosicionarSelector(selectorAccionesText, textosAcciones[accionSeleccionada]);
     }
 
@@ -345,30 +306,12 @@ public class MenuMisNivelesController : MonoBehaviour
     /// </summary>
     private void ActualizarSelectorConfirmar()
     {
-        ColorUtility.TryParseHtmlString("#98FF98", out Color baseColor);
-
-        for (int i = 0; i < textosConfirmar.Length; i++)
-        {
-            textosConfirmar[i].color = (i == confirmarSeleccionado) ? Color.yellow : baseColor;
-        }
-
+        MenuUtil.Resaltar(textosConfirmar, confirmarSeleccionado);
         PosicionarSelector(selectorConfirmarText, textosConfirmar[confirmarSeleccionado]);
     }
 
     private static void PosicionarSelector(TextMeshProUGUI selector, TextMeshProUGUI objetivo)
     {
         SelectorUI.Posicionar(selector, objetivo, EspacioSelector);
-    }
-
-    /// <summary>
-    /// Devuelve el índice dando la vuelta en los extremos.
-    /// </summary>
-    /// <param name="valor">Índice.</param>
-    /// <param name="longitud">Número de elementos.</param>
-    private static int Wrap(int valor, int longitud)
-    {
-        if (valor < 0) return longitud - 1;
-        if (valor >= longitud) return 0;
-        return valor;
     }
 }

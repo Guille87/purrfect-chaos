@@ -26,7 +26,8 @@ Unity.exe -batchmode -nographics -projectPath <ruta> -runTests -testPlatform Edi
 
 - Para un solo test, añade `-testFilter "VasoControllerTests.Vaso1_SeRompeYDaPuntosCorrectos"`.
 - En EditMode no se ejecuta `Awake()` al usar `AddComponent`, así que los tests asignan `GameManager.Instance` a mano.
-- Los tests acceden por reflexión a `vidasText`, `puntosText`, `gameOverPanel`, `vidas`, `puntos` y `proximaVidaExtra` de `GameManager`: si se renombran, hay que actualizarlos.
+- Los tests acceden por reflexión a `vidasText`, `puntosText` y `gameOverPanel` de `GameManager`: si se renombran, hay que actualizarlos.
+- Los tests no deben pisar datos del usuario: usan `PreferenciasGuardadas` para restaurar la partida y `PersistenciaNivelesManager.CarpetaAlternativa` para guardar niveles en una carpeta temporal.
 
 ### Compilar para itch.io
 
@@ -41,7 +42,9 @@ No hay script de compilación: se hace desde *File > Build Profiles* y se sube a
 
 ### Managers
 
-- **`GameManager`:** singleton persistente. Guarda vidas, puntuación y vida extra en `PlayerPrefs`; al cargar cada escena de `escenasJugables` vuelve a buscar por nombre `TextVidas`, `TextPuntos`, `GameOverPanel` y `MenuManager`; pasa de nivel cuando no quedan vasos.
+- **`GameManager`:** singleton persistente. Lleva las vidas y la puntuación con `Partida`; al cargar cada escena de `escenasJugables` vuelve a buscar por nombre `TextVidas`, `TextPuntos`, `GameOverPanel` y `MenuManager`; pasa de nivel cuando no quedan vasos.
+- **`Partida`:** clase sin Unity (salvo `PlayerPrefs`) con las reglas de vidas, puntos y vida extra.
+- **`Preferencias`:** claves de `PlayerPrefs` y volúmenes. No leas ni escribas esas claves fuera de ella.
 - **`AudioManager`:** singleton persistente con fuentes de música, efectos e interfaz; volúmenes en `PlayerPrefs`.
 - **`PauseManager`:** uno por escena; cambia el mapa de acciones entre `Player` y `Menu` y detiene tiempo y audio.
 - **`SceneTransition`:** singleton persistente para los fundidos entre escenas.
@@ -54,7 +57,7 @@ Los objetos de escena que necesiten los managers deben seguir esos nombres y bus
 - **`EnemyController`:** patrulla, detecta atascos y trepa cuerdas cambiando de capa (`EnemyIgnorePlatform`). Necesita un único objeto con la etiqueta `Player`.
 - **`VasoController` y `PilarController`:** objetos rompibles; el vaso avisa a `GameManager.VasoRoto()`.
 - **`Platforms/`, `ContenedorController`:** cuerdas, plataformas y contenedores (bloquean el descenso de los perros).
-- **`UI/`:** menús. Todo selector `>` se coloca con `SelectorUI.Posicionar`.
+- **`UI/`:** menús. Lo común está en `MenuUtil` (índices en círculo, colores y paneles), `AjustesVolumen` (sliders) y `EntradaUtil` (cualquier tecla o botón). Los selectores `>` se colocan con `SelectorUI.Posicionar`, salvo en la pausa de los niveles, que usa posiciones fijas.
 
 ### Editor de niveles
 

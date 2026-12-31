@@ -362,7 +362,7 @@ public class PlayerController : MonoBehaviour
         {
             audioSource.clip = footstepsSound;
             audioSource.loop = true;
-            audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
+            audioSource.volume = Preferencias.VolumenEfectos;
             audioSource.Play();
             isPlayingFootsteps = true;
         }
@@ -389,7 +389,7 @@ public class PlayerController : MonoBehaviour
         {
             audioSource.clip = ropeSlideSound;
             audioSource.loop = true;
-            audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
+            audioSource.volume = Preferencias.VolumenEfectos;
             audioSource.Play();
             isPlayingRopeSlideSound = true;
         }
@@ -416,7 +416,7 @@ public class PlayerController : MonoBehaviour
         {
             audioSource.clip = fallingSound;
             audioSource.loop = false;
-            audioSource.volume = PlayerPrefs.GetFloat("SFXVolume", 0.5f);
+            audioSource.volume = Preferencias.VolumenEfectos;
             audioSource.Play();
             isFalling = true;
             fallDuration = 0f;  // Reiniciar el contador de la duración de la caída
