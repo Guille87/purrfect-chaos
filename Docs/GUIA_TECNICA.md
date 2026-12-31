@@ -29,10 +29,17 @@ Unity.exe -batchmode -nographics -projectPath <ruta> -runTests -testPlatform Edi
 - Los tests acceden por reflexión a `vidasText`, `puntosText` y `gameOverPanel` de `GameManager`: si se renombran, hay que actualizarlos.
 - Los tests no deben pisar datos del usuario: usan `PreferenciasGuardadas` para restaurar la partida y `PersistenciaNivelesManager.CarpetaAlternativa` para guardar niveles en una carpeta temporal.
 
+### Integración continua
+
+`.github/workflows/tests.yml` ejecuta los tests EditMode con [GameCI](https://game.ci) solo al subir cambios a una rama `release/**` (o a mano desde la pestaña *Actions*). Los PR normales no la lanzan: ejecuta los tests en local antes de fusionar. Necesita tres secretos del repositorio (*Settings > Secrets and variables > Actions*): `UNITY_LICENSE` (contenido de `C:\ProgramData\Unity\Unity_lic.ulf`), `UNITY_EMAIL` y `UNITY_PASSWORD`.
+
+Las acciones y la CLI de GameCI están fijadas a una versión: actualízalas a propósito, no con etiquetas móviles.
+
 ### Compilar para itch.io
 
 No hay script de compilación: se hace desde *File > Build Profiles* y se sube a mano a <https://osirisftw.itch.io/purrfect-chaos>.
 
+- Prepara la versión en una rama `release/X.Y.Z` y súbela: la integración continua ejecuta los tests. Publica solo si salen en verde.
 - Comprueba antes la lista y el orden de escenas.
 - **WebGL:** compresión Gzip y lienzo de 1280x720 ya configurados. Salida en `Builds/WebGL`; comprime el **contenido** de la carpeta (`index.html` en la raíz del zip) y márcalo como jugable en el navegador.
 - **Windows:** salida en `Builds/Windows`; comprime la carpeta y súbela como descarga.
