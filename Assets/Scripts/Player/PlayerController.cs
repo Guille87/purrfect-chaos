@@ -385,7 +385,7 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void StartRopeSlideSound()
     {
-        if (audioSource != null && footstepsSound != null && !audioSource.isPlaying && !isPlayingRopeSlideSound)
+        if (audioSource != null && ropeSlideSound != null && !audioSource.isPlaying && !isPlayingRopeSlideSound)
         {
             audioSource.clip = ropeSlideSound;
             audioSource.loop = true;
