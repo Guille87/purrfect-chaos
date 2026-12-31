@@ -34,6 +34,5 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ## Pruebas
 
-- [ ] En *Mis Niveles*, pulsar en un slot vacío y moverse, entrar en otro slot y volver atrás. Hecho cuando el aviso desaparece al cambiar de opción.
 - [ ] Tras actualizar a Unity 6000.7.1f1: compilar para WebGL y Windows y probar ambas builds, incluido el guardado de niveles propios en WebGL. La compilación de Windows ya termina sin errores, pero no se ha jugado.
 - [ ] Jugar con las nuevas velocidades de los perros (`EnemigoPerro1` = 1.6 y `EnemigoPerro2` = 1.3, antes 1.8 y 1.2) en `Level1`–`Level5` y en un nivel propio. Hecho cuando los dos perros se siguen notando distintos y ningún nivel resulta injusto. Cuando se publique una versión con este cambio, se pasa de `[Unreleased]` al CHANGELOG.
