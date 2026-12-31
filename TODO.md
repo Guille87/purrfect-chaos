@@ -20,7 +20,7 @@ Solo lo que está abierto. Cuando una tarea se termina **y se prueba**, se borra
 
 ### Integración continua
 
-- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.7.1f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con los 2 tests en verde.
+- [ ] Crear en `.github/workflows/` un flujo de GitHub Actions que ejecute los tests EditMode en cada PR contra `main`, con `game-ci/unity-test-runner` y Unity `6000.7.1f1`. La licencia personal de Unity va como secreto del repositorio (la configura el propietario; nunca en el código ni en los documentos). Hecho cuando un PR muestre el check con todos los tests en verde.
 
 ### Documentación
 
