@@ -12,6 +12,7 @@ Cómo trabajar con el proyecto: comandos, arquitectura y convenciones. Las regla
 ## Trabajar en el repositorio
 
 - Las escenas y prefabs se editan desde el Editor de Unity. No edites a mano los archivos `.meta`.
+- Carpetas de `Assets/Scripts/`: `Audio`, `Breakables`, `Enemies`, `Intro`, `LevelEditor`, `Managers`, `Movement`, `Obstacles`, `Platforms`, `Player`, `Tools` y `UI`.
 
 ### Tests
 
@@ -59,7 +60,7 @@ Los objetos de escena que necesiten los managers deben seguir esos nombres y bus
 
 - `ContextoNivelPersonalizado` pasa en memoria el hueco a jugar o editar.
 - `PersistenciaNivelesManager` guarda en `Application.persistentDataPath/niveles/nivel_slotN.json` (4 huecos).
-- `EditorNivelController` mueve el cursor, cambia el objeto de la casilla, añade plataformas de apoyo y elige el prefab de cuerda. Desactiva `EnemyController` en los perros colocados.
+- `EditorNivelController` mueve el cursor, cambia el objeto de la casilla, añade plataformas de apoyo y elige el prefab de cuerda. Solo permite un punto de inicio, respeta el máximo de enemigos (`maxEnemigos`) y en las columnas X = ±9 solo deja vacío o plataforma. Desactiva `EnemyController` en los perros colocados.
 - `CargadorNivelPersonalizadoController` crea el nivel en `Awake()`, antes de que `GameManager` busque los vasos.
 - **Atención:** todo `PlayerInput` cuyo script se suscriba a mano (`actions["Move"].performed += ...`) debe tener *Behavior* = **Invoke Unity Events**; con *Send Messages* lanza `MissingMethodException`.
 

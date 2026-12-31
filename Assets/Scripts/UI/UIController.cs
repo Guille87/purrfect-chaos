@@ -1,21 +1,13 @@
 using UnityEngine;
 
+/// <summary>
+/// Acciones de interfaz disponibles en las escenas de juego.
+/// </summary>
 public class UIController : MonoBehaviour
 {
-    public void Jugar()
-    {
-        // Reiniciar vidas y puntos
-        PlayerPrefs.SetInt("Vidas", 3);
-        PlayerPrefs.SetInt("Puntos", 0);
-        PlayerPrefs.Save();
-
-        SceneTransition fader = FindAnyObjectByType<SceneTransition>();
-        if (fader != null)
-        {
-            fader.TransitionToScene("Level1");
-        }
-    }
-
+    /// <summary>
+    /// Vuelve al menú principal con un fundido.
+    /// </summary>
     public void VolverAlMenu()
     {
         SceneTransition fader = FindAnyObjectByType<SceneTransition>();
