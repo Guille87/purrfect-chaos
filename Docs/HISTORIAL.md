@@ -40,3 +40,7 @@ Se comprobó en el juego que el aviso de slot vacío de *Mis Niveles* desaparece
 ## 2026-12-31 — Integración continua en marcha
 
 El flujo `.github/workflows/tests.yml` ejecutó los 24 tests EditMode en un PR y pasaron todos. GameCI avisó de que no pudo devolver la plaza de la licencia Personal; si una ejecución posterior falla con "no available seats", se libera en <https://id.unity.com>. Esto cierra la tarea *Integración continua* de `TODO.md`.
+
+## 2026-12-31 — La integración continua pasa a las ramas de versión
+
+Se decidió ejecutar los tests en GitHub Actions solo en las ramas `release/**`, y no en cada PR, para no gastar minutos.
